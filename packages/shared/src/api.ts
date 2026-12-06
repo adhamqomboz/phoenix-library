@@ -24,3 +24,22 @@ export interface HealthResponse {
   uptime: number;
   timestamp: string;
 }
+
+/** GET /api/auth/me, and the body returned by register, login and refresh. */
+export interface MeResponse {
+  user: {
+    id: string;
+    email: string;
+    emailVerified: boolean;
+    hasPassword: boolean;
+    hasGoogle: boolean;
+    createdAt: string;
+  };
+  profile: {
+    fullName: string;
+    phone: string;
+    bio: string;
+    preferredLanguage: "ar" | "en";
+  };
+  roles: ("reader" | "librarian" | "admin")[];
+}

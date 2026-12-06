@@ -78,7 +78,7 @@ phoenix-library/
 - [x] إنشاء `apps/web` (Next.js 16.5، App Router + TypeScript + src/)، مكتوب يدوياً بدل `create-next-app`
 - [x] إنشاء `packages/shared`
 - [x] سكربتات في الجذر: `dev` (يشغّل الاثنين معاً)، `build`، `lint`، `typecheck`، `test`، `format`، `db:up`، `db:down`
-- [ ] سكربتا `db:migrate` و`db:seed` ← يُضافان في المرحلة 1
+- [x] سكربتات `db:generate` و`db:migrate` و`db:seed` و`db:studio` (و`db:migrate:prod` للإنتاج)
 - [x] ملف `.env.example` لكل تطبيق (انظر القسم 9)
 - [x] إضافة `rewrites` في `next.config` لتمرير `/api/*` إلى Express
 
@@ -91,29 +91,29 @@ phoenix-library/
 المصدر: `../phoenix-library-bootstrap/drizzle/migrations/0000_phoenix_library_schema.sql` و`0001_tighten_five_rls_policies.sql`.
 
 ### 1.1 ما ننقله كما هو
-- [ ] نوع الأدوار `app_role`: `reader`، `librarian`، `admin`
-- [ ] الجداول: `profiles`، `user_roles`، `categories`، `authors`، `books`، `book_copies`، `reservations`، `loans`، `favorites`، `notifications`، `rescued_books`، `events`، `event_registrations`، `articles`، `donation_requests`، `volunteer_requests`، `partners`، `contact_messages`، `site_settings`، `audit_logs`
-- [ ] كل القيود (CHECK، UNIQUE، المفاتيح الأجنبية) والفهارس
-- [ ] حدود أطوال الحقول وصيغة البريد من ملف الترحيل `0001`، وتطبيقها أيضاً في مخططات zod
+- [x] نوع الأدوار `app_role`: `reader`، `librarian`، `admin`
+- [x] الجداول: `profiles`، `user_roles`، `categories`، `authors`، `books`، `book_copies`، `reservations`، `loans`، `favorites`، `notifications`، `rescued_books`، `events`، `event_registrations`، `articles`، `donation_requests`، `volunteer_requests`، `partners`، `contact_messages`، `site_settings`، `audit_logs`
+- [x] كل القيود (CHECK، UNIQUE، المفاتيح الأجنبية) والفهارس، مع فهارس إضافية على المفاتيح الأجنبية والحالات
+- [x] حدود أطوال الحقول وصيغة البريد من ملف الترحيل `0001`، وتطبيقها أيضاً في مخططات zod (`packages/shared/src/limits.ts` و`schemas/forms.ts`)
 
 ### 1.2 ما نحذفه (خاص بـ Supabase)
-- [ ] الإشارات إلى `auth.users` ودالة `auth.uid()`
-- [ ] سياسات RLS كلها، فالصلاحيات تنتقل إلى Express
-- [ ] الـ trigger `on_auth_user_created`، والملف الشخصي يُنشأ داخل خدمة التسجيل
-- [ ] دوال plpgsql، فمنطقها ينتقل إلى services في المرحلة 2
+- [x] الإشارات إلى `auth.users` ودالة `auth.uid()`
+- [x] سياسات RLS كلها، فالصلاحيات تنتقل إلى Express
+- [x] الـ trigger `on_auth_user_created`، والملف الشخصي يُنشأ داخل خدمة التسجيل
+- [x] دوال plpgsql، فمنطقها ينتقل إلى services في المرحلة 2
 
 ### 1.3 ما نضيفه
-- [ ] جدول `users`: `id`، `email` (فريد، بأحرف صغيرة)، `password_hash` (قد يكون فارغاً لمستخدمي Google)، `google_id`، `email_verified_at`، `is_active`، `created_at`، `updated_at`
-- [ ] جدول `sessions`: `id`، `user_id`، `refresh_token_hash`، `user_agent`، `ip`، `expires_at`، `revoked_at`
-- [ ] جدول `email_tokens`: `user_id`، `token_hash`، `type` (`verify_email` | `reset_password`)، `expires_at`، `used_at`
-- [ ] أعمدة الصور في الجداول التي فيها صور: `image_url` و`image_public_id` (معرّف الصورة في Cloudinary، نحتاجه للحذف)
-- [ ] عمود بحث نصي (`tsvector`) على الكتب مع فهرس GIN، لدعم البحث بالعربية والإنجليزية
+- [x] جدول `users`: `id`، `email` (فريد، بأحرف صغيرة)، `password_hash` (قد يكون فارغاً لمستخدمي Google)، `google_id`، `email_verified_at`، `is_active`، `created_at`، `updated_at`
+- [x] جدول `sessions`: `id`، `user_id`، `refresh_token_hash`، `user_agent`، `ip`، `expires_at`، `revoked_at`، مع `family_id` و`replaced_by_id` لكشف إعادة استخدام refresh token
+- [x] جدول `email_tokens`: `user_id`، `token_hash`، `type` (`verify_email` | `reset_password`)، `expires_at`، `used_at`
+- [x] أعمدة الصور في الجداول التي فيها صور: `image_url` و`image_public_id` (معرّف الصورة في Cloudinary، نحتاجه للحذف). في الكتب: `cover_url` و`cover_public_id`
+- [x] عمود بحث نصي (`tsvector`) على الكتب مع فهرس GIN، لدعم البحث بالعربية والإنجليزية
 
 ### 1.4 الترحيل والبيانات الأولية
-- [ ] كتابة `apps/api/src/db/schema.ts` بـ Drizzle
-- [ ] توليد أول ملف ترحيل وتطبيقه على قاعدة Docker
-- [ ] سكربت `seed`: إعدادات الموقع (مدة الإعارة 14 يوماً، تجديدان كحد أقصى، 3 إعارات نشطة كحد أقصى، روابط التبرع وInstagram)، والتصنيفات والكتب والنسخ والفعاليات التجريبية من الملف القديم
-- [ ] إنشاء حساب المدير الأول من متغيرات البيئة `SEED_ADMIN_EMAIL` و`SEED_ADMIN_PASSWORD`
+- [x] كتابة `apps/api/src/db/schema.ts` بـ Drizzle
+- [x] توليد أول ملف ترحيل (`drizzle/0000_init.sql`) وتطبيقه على قاعدة Docker
+- [x] سكربت `seed`: إعدادات الموقع (مدة الإعارة 14 يوماً، تجديدان كحد أقصى، 3 إعارات نشطة كحد أقصى، روابط التبرع وInstagram)، والتصنيفات والكتب والنسخ والفعاليات التجريبية من الملف القديم
+- [x] إنشاء حساب المدير الأول من متغيرات البيئة `SEED_ADMIN_EMAIL` و`SEED_ADMIN_PASSWORD` (⚠️ القيمتان لم تُضافا بعد إلى `.env`، فالسكربت يتخطى المدير حالياً)
 
 **تنتهي المرحلة عندما:** يبني `npm run db:migrate && npm run db:seed` قاعدة بيانات كاملة فيها بيانات تجريبية.
 
@@ -122,24 +122,24 @@ phoenix-library/
 ## المرحلة 2: الخادم (Express)
 
 ### 2.1 الأساسيات
-- [ ] قراءة متغيرات البيئة والتحقق منها بـ zod عند التشغيل، فيتوقف الخادم إذا نقص متغير
-- [ ] Middlewares عامة: `helmet`، `express.json` بحد للحجم، `cookie-parser`، تسجيل الطلبات بـ `pino-http`
-- [ ] `validate(schema)`: التحقق من body وquery وparams بـ zod
-- [ ] `errorHandler` موحّد بصيغة رد ثابتة: `{ error: { code, message, details? } }`
-- [ ] فئة أخطاء خاصة `AppError` (404، 403، 409، 422...)
-- [ ] تقسيم النتائج إلى صفحات بصيغة موحدة: `?page=&limit=` ← `{ data, meta: { page, limit, total } }`
-- [ ] `rateLimit` على تسجيل الدخول ونماذج الزوار
-- [ ] حماية CSRF: كوكيز `SameSite=Lax` مع التحقق من ترويسة `Origin` في الطلبات التي تعدّل البيانات
+- [x] قراءة متغيرات البيئة والتحقق منها بـ zod عند التشغيل، فيتوقف الخادم إذا نقص متغير
+- [x] Middlewares عامة: `helmet`، `express.json` بحد للحجم، `cookie-parser`، تسجيل الطلبات بـ `pino-http`
+- [x] `validate(schema)`: التحقق من body وquery وparams بـ zod
+- [x] `errorHandler` موحّد بصيغة رد ثابتة: `{ error: { code, message, details? } }`
+- [x] فئة أخطاء خاصة `AppError` (404، 403، 409، 422...)
+- [x] تقسيم النتائج إلى صفحات بصيغة موحدة: `?page=&limit=` ← `{ data, meta: { page, limit, total } }`
+- [x] `rateLimit` على تسجيل الدخول ونماذج الزوار (`authRateLimit` و`formRateLimit` جاهزان، ويُركَّبان على المسارات في 2.2 و2.5)
+- [x] حماية CSRF: كوكيز `SameSite=Lax` مع التحقق من ترويسة `Origin` في الطلبات التي تعدّل البيانات
 
 ### 2.2 تسجيل الدخول (نظام خاص)
-- [ ] تشفير كلمات المرور بـ `argon2`
-- [ ] **Access token:** JWT صالح 15 دقيقة، في كوكي `httpOnly` + `Secure` + `SameSite=Lax`
-- [ ] **Refresh token:** نص عشوائي صالح 30 يوماً، يُحفظ مشفّراً (hash) في جدول `sessions`، ويُستبدل بآخر جديد عند كل تجديد. إذا أُعيد استخدام token قديم تُلغى كل جلسات المستخدم
-- [ ] تأكيد البريد الإلكتروني برابط صالح 24 ساعة
-- [ ] استعادة كلمة المرور برابط صالح ساعة واحدة يُستخدم مرة واحدة
-- [ ] Google OAuth (authorization code flow مع `state` وPKCE) عبر مكتبة `arctic`، مع ربط الحساب إذا كان البريد مسجلاً مسبقاً
-- [ ] Middleware `authenticate` يقرأ المستخدم من الكوكي، و`requireRole(...roles)` للصلاحيات
-- [ ] تسجيل الخروج يلغي الجلسة الحالية، مع خيار "تسجيل الخروج من كل الأجهزة"
+- [x] تشفير كلمات المرور بـ `argon2`
+- [x] **Access token:** JWT صالح 15 دقيقة، في كوكي `httpOnly` + `Secure` + `SameSite=Lax`
+- [x] **Refresh token:** نص عشوائي صالح 30 يوماً، يُحفظ مشفّراً (hash) في جدول `sessions`، ويُستبدل بآخر جديد عند كل تجديد. إذا أُعيد استخدام token قديم تُلغى كل جلسات المستخدم
+- [x] تأكيد البريد الإلكتروني برابط صالح 24 ساعة
+- [x] استعادة كلمة المرور برابط صالح ساعة واحدة يُستخدم مرة واحدة
+- [x] Google OAuth (authorization code flow مع `state` وPKCE) عبر مكتبة `arctic`، مع ربط الحساب إذا كان البريد مسجلاً مسبقاً (⚠️ الكود جاهز ومختبَر، ويعمل بعد إضافة `GOOGLE_CLIENT_ID` و`GOOGLE_CLIENT_SECRET`)
+- [x] Middleware `authenticate` يقرأ المستخدم من الكوكي، و`requireRole(...roles)` للصلاحيات
+- [x] تسجيل الخروج يلغي الجلسة الحالية، مع خيار "تسجيل الخروج من كل الأجهزة"
 
 | الطريقة | المسار | الوصف |
 |---|---|---|
@@ -170,6 +170,8 @@ phoenix-library/
 | DELETE | `/api/admin/uploads/:publicId` | حذف صورة |
 
 ### 2.4 الكتالوج والمحتوى العام
+
+✅ كل النقاط التالية مكتملة ومختبَرة (`tests/catalog.test.ts`). البحث يطابق بدايات الكلمات، فكلمة "درو" تجد "درويش".
 
 | الطريقة | المسار | الوصف |
 |---|---|---|
@@ -210,7 +212,7 @@ phoenix-library/
 - [ ] **حجز نسخة:** الكتاب موجود وغير مؤرشف، وليس نادراً، والنسخة `available`، وعدد إعارات القارئ النشطة أقل من الحد. بعدها تصبح النسخة `reserved`، ويُنشأ الحجز، ويُرسل إشعار
 - [ ] **إلغاء حجز:** من صاحبه أو من موظف، والحجز في حالة قابلة للإلغاء. تعود النسخة `available`
 - [ ] **الموافقة على حجز** (موظف): الحالة `pending` ← `approved`، مع إشعار وبريد للقارئ
-- [ ] **تسليم الكتاب** (موظف): يُنشأ `loan`، وموعد الإرجاع = اليوم + `borrowing_duration_days`، والنسخة تصبح `on_loan`
+- [ ] **تسليم الكتاب** (موظف): يُنشأ `loan`، وموعد الإرجاع = اليوم + `borrowing_duration_days`، والنسخة تصبح `loaned`
 - [ ] **الإرجاع** (موظف): الإعارة `returned`، والنسخة `available`
 - [ ] **التجديد:** الإعارة نشطة، وغير متأخرة، وعدد التجديدات أقل من `max_renewals`، ولا يوجد حجز آخر ينتظر الكتاب نفسه. بعدها يُمدَّد موعد الإرجاع
 - [ ] **التسجيل في فعالية:** الفعالية `upcoming`، ولم تمتلئ، والمستخدم غير مسجّل مسبقاً. يزيد عدد المسجلين بشكل آمن مع التزامن
@@ -228,7 +230,7 @@ phoenix-library/
 - [ ] **للمدير فقط** (`requireRole('admin')`): إدارة المستخدمين (بحث، تفعيل وتعطيل، تغيير الأدوار)، وإعدادات الموقع، وسجل التدقيق
 
 ### 2.9 البريد الإلكتروني
-- [ ] `lib/mailer.ts` بـ Nodemailer (Mailpit في التطوير، وSMTP أو Resend في الإنتاج)
+- [x] `lib/mailer.ts` بـ Nodemailer (Mailpit في التطوير، وSMTP أو Resend في الإنتاج)
 - [ ] قوالب بالعربية والإنجليزية: تأكيد البريد، استعادة كلمة المرور، الموافقة على الحجز، تذكير قبل موعد الإرجاع بيومين، تأكيد التسجيل في فعالية، إشعار تأخر الإرجاع
 
 ### 2.10 المهام المجدولة (`node-cron`)

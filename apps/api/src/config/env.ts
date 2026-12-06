@@ -1,3 +1,5 @@
+import { randomBytes } from "node:crypto";
+
 import { z } from "zod";
 
 // Load apps/api/.env when present (Node's built-in loader, no dotenv needed).
@@ -8,13 +10,45 @@ try {
   // No .env file: rely on the real environment (production, CI, tests).
 }
 
+/** Empty strings in .env mean "not set". */
+const optionalString = z.preprocess((v) => (v === "" ? undefined : v), z.string().optional());
+
+/** "15m", "1h", "30s" or "2d" → seconds. */
+const duration = z
+  .string()
+  .regex(/^\d+[smhd]$/, 'Use a number followed by s, m, h or d, e.g. "15m"')
+  .transform((v) => Number(v.slice(0, -1)) * { s: 1, m: 60, h: 3600, d: 86_400 }[v.slice(-1) as "s" | "m" | "h" | "d"]);
+
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   APP_URL: z.url().default("http://localhost:3000"),
-  // Required from phase 1 (database). Optional until then so the skeleton boots without Postgres.
-  DATABASE_URL: z.string().min(1).optional(),
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+
+  // Sign-in. JWT_ACCESS_SECRET is required in production (checked below).
+  JWT_ACCESS_SECRET: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z.string().min(32, "JWT_ACCESS_SECRET must be at least 32 characters").optional(),
+  ),
+  ACCESS_TOKEN_TTL: duration.default(15 * 60),
+  REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
+
+  // Google sign-in is turned off until both values are set.
+  GOOGLE_CLIENT_ID: optionalString,
+  GOOGLE_CLIENT_SECRET: optionalString,
+  GOOGLE_REDIRECT_URI: z.url().default("http://localhost:3000/api/auth/google/callback"),
+
+  // Mail. The defaults point at Mailpit from docker-compose (web UI: http://localhost:8025).
+  SMTP_HOST: z.string().default("localhost"),
+  SMTP_PORT: z.coerce.number().int().positive().default(1025),
+  SMTP_SECURE: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((v) => v === "true"),
+  SMTP_USER: optionalString,
+  SMTP_PASS: optionalString,
+  MAIL_FROM: z.string().default("Phoenix Library <no-reply@example.org>"),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -24,5 +58,21 @@ if (!parsed.success) {
   process.exit(1);
 }
 
-export const env = parsed.data;
+const data = parsed.data;
+
+if (!data.JWT_ACCESS_SECRET) {
+  if (data.NODE_ENV === "production") {
+    console.error("Invalid environment variables:\n✖ JWT_ACCESS_SECRET is required in production");
+    process.exit(1);
+  }
+  // Development and tests: a random key per process. Restarting the server only
+  // expires access tokens (15 min); sessions survive through the refresh token.
+  data.JWT_ACCESS_SECRET = randomBytes(48).toString("base64url");
+  if (data.NODE_ENV === "development") {
+    console.warn("JWT_ACCESS_SECRET is not set: using a temporary key for this run.");
+  }
+}
+
+export const env = data as typeof data & { JWT_ACCESS_SECRET: string };
 export const isProduction = env.NODE_ENV === "production";
+export const googleEnabled = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);

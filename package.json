@@ -18,7 +18,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:up": "docker compose up -d",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "db:generate": "npm run db:generate -w @phoenix/api",
+    "db:migrate": "npm run db:migrate -w @phoenix/api",
+    "db:seed": "npm run db:seed -w @phoenix/api",
+    "db:studio": "npm run db:studio -w @phoenix/api"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
