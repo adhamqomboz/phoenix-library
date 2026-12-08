@@ -3,6 +3,7 @@ import {
   forgotPasswordSchema,
   loginSchema,
   registerSchema,
+  resendVerificationSchema,
   resetPasswordSchema,
   tokenSchema,
 } from "@phoenix/shared";
@@ -23,7 +24,7 @@ authRouter.post("/logout-all", authenticate, c.logoutAll);
 authRouter.get("/me", authenticate, c.me);
 
 authRouter.post("/verify-email", validate({ body: tokenSchema }), c.verifyEmail);
-authRouter.post("/resend-verification", authRateLimit, authenticate, c.resendVerification);
+authRouter.post("/resend-verification", authRateLimit, validate({ body: resendVerificationSchema }), c.resendVerification);
 authRouter.post("/forgot-password", authRateLimit, validate({ body: forgotPasswordSchema }), c.forgotPassword);
 authRouter.post("/reset-password", authRateLimit, validate({ body: resetPasswordSchema }), c.resetPassword);
 authRouter.post(

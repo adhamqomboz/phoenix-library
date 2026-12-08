@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import type { EmailTokenType, Locale, MeResponse } from "@phoenix/shared";
+import type { EmailTokenType, Locale, MeResponse, RegisterResponse } from "@phoenix/shared";
 import { and, eq, gt, isNull, ne } from "drizzle-orm";
 import { z } from "zod";
 
@@ -92,8 +92,11 @@ export async function refresh(refreshToken: string | undefined, meta: ClientMeta
 
     if (row.expiresAt <= now) return { kind: "invalid" as const };
 
-    const [user] = await tx.select({ isActive: users.isActive }).from(users).where(eq(users.id, row.userId));
-    if (!user?.isActive) return { kind: "invalid" as const };
+    const [user] = await tx
+      .select({ isActive: users.isActive, emailVerifiedAt: users.emailVerifiedAt })
+      .from(users)
+      .where(eq(users.id, row.userId));
+    if (!user?.isActive || !user.emailVerifiedAt) return { kind: "invalid" as const };
 
     const newToken = randomToken();
     const [created] = await tx
@@ -194,10 +197,12 @@ export async function getMe(userId: string): Promise<MeResponse> {
 // Register and login
 // ---------------------------------------------------------------------------
 
-export async function register(
-  input: { email: string; password: string; fullName: string; preferredLanguage: Locale },
-  meta: ClientMeta,
-) {
+export async function register(input: {
+  email: string;
+  password: string;
+  fullName: string;
+  preferredLanguage: Locale;
+}): Promise<RegisterResponse> {
   const passwordHash = await hashPassword(input.password);
 
   const userId = await db.transaction(async (tx) => {
@@ -216,7 +221,7 @@ export async function register(
   });
 
   await sendVerificationEmail(userId);
-  return { userId, tokens: await createSession(userId, meta) };
+  return { email: input.email, verificationRequired: true };
 }
 
 export async function login(input: { email: string; password: string }, meta: ClientMeta) {
@@ -228,6 +233,9 @@ export async function login(input: { email: string; password: string }, meta: Cl
   }
   if (!(await verifyPassword(user.passwordHash, input.password))) throw invalidCredentials();
   if (!user.isActive) throw new AppError(403, "ACCOUNT_DISABLED", "This account has been disabled");
+  if (!user.emailVerifiedAt) {
+    throw new AppError(403, "EMAIL_NOT_VERIFIED", "Please verify your email address before signing in");
+  }
 
   return { userId: user.id, tokens: await createSession(user.id, meta) };
 }
@@ -267,6 +275,16 @@ export async function sendVerificationEmail(userId: string) {
   if (!target || target.verified) return;
   const token = await issueEmailToken(userId, "verify_email");
   sendMail(verifyEmailMail(target.email, target.locale, token));
+}
+
+/** Always succeeds from the caller's point of view, so it cannot reveal which emails exist. */
+export async function resendVerification(email: string) {
+  const [user] = await db
+    .select({ id: users.id, isActive: users.isActive, verifiedAt: users.emailVerifiedAt })
+    .from(users)
+    .where(eq(users.email, email));
+  if (!user?.isActive || user.verifiedAt) return;
+  await sendVerificationEmail(user.id);
 }
 
 /** Marks the token used and returns its user, or throws INVALID_TOKEN. */
@@ -410,5 +428,6 @@ export async function googleSignIn(claims: GoogleClaims, meta: ClientMeta) {
   });
 
   if (!user.isActive) throw new AppError(403, "ACCOUNT_DISABLED", "This account has been disabled");
-  return { userId: user.id, tokens: await createSession(user.id, meta) };
+  const roles = await db.select({ role: userRoles.role }).from(userRoles).where(eq(userRoles.userId, user.id));
+  return { userId: user.id, roles: roles.map((r) => r.role), tokens: await createSession(user.id, meta) };
 }

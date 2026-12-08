@@ -39,16 +39,18 @@ const envSchema = z.object({
   GOOGLE_CLIENT_SECRET: optionalString,
   GOOGLE_REDIRECT_URI: z.url().default("http://localhost:3000/api/auth/google/callback"),
 
-  // Mail. The defaults point at Mailpit from docker-compose (web UI: http://localhost:8025).
-  SMTP_HOST: z.string().default("localhost"),
-  SMTP_PORT: z.coerce.number().int().positive().default(1025),
-  SMTP_SECURE: z
-    .enum(["true", "false"])
-    .default("false")
-    .transform((v) => v === "true"),
-  SMTP_USER: optionalString,
-  SMTP_PASS: optionalString,
-  MAIL_FROM: z.string().default("Phoenix Library <no-reply@example.org>"),
+  // Mail (Resend). Outgoing mail is turned off until RESEND_API_KEY is set.
+  RESEND_API_KEY: optionalString,
+  MAIL_FROM: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z.string().trim().min(1).default("Phoenix Library <onboarding@resend.dev>"),
+  ),
+
+  // Cloudinary is turned off until all three credentials are set.
+  CLOUDINARY_CLOUD_NAME: optionalString,
+  CLOUDINARY_API_KEY: optionalString,
+  CLOUDINARY_API_SECRET: optionalString,
+  CLOUDINARY_FOLDER: z.string().trim().min(1).default("phoenix-dev"),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -76,3 +78,7 @@ if (!data.JWT_ACCESS_SECRET) {
 export const env = data as typeof data & { JWT_ACCESS_SECRET: string };
 export const isProduction = env.NODE_ENV === "production";
 export const googleEnabled = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+export const mailEnabled = Boolean(env.RESEND_API_KEY);
+export const cloudinaryEnabled = Boolean(
+  env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET,
+);

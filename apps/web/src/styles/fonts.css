@@ -1,0 +1,7 @@
+/* Point the design's font tokens at the self-hosted next/font families. */
+:root {
+  --font-ar-display: var(--font-amiri), "Amiri", Georgia, serif;
+  --font-ar-body: var(--font-plex-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-en-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-en-body: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+}

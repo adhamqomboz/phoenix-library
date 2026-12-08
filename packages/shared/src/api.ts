@@ -25,7 +25,13 @@ export interface HealthResponse {
   timestamp: string;
 }
 
-/** GET /api/auth/me, and the body returned by register, login and refresh. */
+/** Response returned by POST /api/auth/register (email verification required before sign-in). */
+export interface RegisterResponse {
+  email: string;
+  verificationRequired: true;
+}
+
+/** GET /api/auth/me, and the body returned by login and refresh. */
 export interface MeResponse {
   user: {
     id: string;

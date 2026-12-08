@@ -1,9 +1,11 @@
 import { createApp } from "./app";
 import { env } from "./config/env";
 import { pool } from "./db";
+import { startScheduler } from "./jobs/scheduler";
 import { logger } from "./lib/logger";
 
 const app = createApp();
+const schedulerTask = startScheduler();
 
 const server = app.listen(env.PORT, () => {
   logger.info(`API listening on http://localhost:${env.PORT}`);
@@ -11,6 +13,7 @@ const server = app.listen(env.PORT, () => {
 
 function shutdown(signal: string) {
   logger.info(`${signal} received, shutting down`);
+  schedulerTask.stop();
   server.close(() => {
     pool.end().finally(() => process.exit(0));
   });

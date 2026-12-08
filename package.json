@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
+    "test:e2e": "DATABASE_URL=postgres://phoenix:phoenix@localhost:5432/phoenix_test playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:up": "docker compose up -d",
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@next/eslint-plugin-next": "16.5.0",
+    "@playwright/test": "^1.65.2",
     "concurrently": "^10.1.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",

@@ -61,6 +61,7 @@ export const partnerInquirySchema = z.object({
     .union([z.literal(""), z.url().max(LIMITS.partner.websiteMax)])
     .optional()
     .default(""),
+  partnershipType: z.string().trim().min(1).max(50).optional().default("cultural"),
   description: optionalText(LIMITS.partner.descriptionMax),
   fax: honeypot,
 });

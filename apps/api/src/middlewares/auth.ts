@@ -19,10 +19,10 @@ async function loadUser(token: string | undefined) {
   if (!claims) return "expired" as const;
 
   const [user] = await db
-    .select({ id: users.id, email: users.email, isActive: users.isActive })
+    .select({ id: users.id, email: users.email, isActive: users.isActive, emailVerifiedAt: users.emailVerifiedAt })
     .from(users)
     .where(eq(users.id, claims.userId));
-  if (!user?.isActive) return null;
+  if (!user?.isActive || !user.emailVerifiedAt) return null;
 
   const [live] = await db
     .select({ id: sessions.id })

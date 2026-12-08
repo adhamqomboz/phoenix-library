@@ -26,3 +26,17 @@ test-results/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# AI agent tooling (local only)
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.dsh/
+.gemini/
+.grok/
+.opencode/
+.github/agents/
+.github/hooks/
+.github/skills/

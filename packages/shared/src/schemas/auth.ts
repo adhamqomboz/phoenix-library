@@ -26,6 +26,8 @@ export type LoginInput = z.input<typeof loginSchema>;
 
 export const tokenSchema = z.object({ token: z.string().min(10).max(200) });
 
+export const resendVerificationSchema = z.object({ email: emailField });
+
 export const forgotPasswordSchema = z.object({ email: emailField });
 
 export const resetPasswordSchema = z.object({

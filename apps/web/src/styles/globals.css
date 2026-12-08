@@ -1,0 +1,8 @@
+/* Same order as the old project's styles.css: Bootstrap, then the compiled design, then overrides.
+   The layer statement below is dropped by Turbopack; layer-order.css (imported first in the layout)
+   is what actually sets the order. bootstrap-custom.css is generated: see scripts/purge-bootstrap.mjs. */
+@layer properties, theme, base, bootstrap, components, utilities;
+@import "./bootstrap-custom.css" layer(bootstrap);
+@import "./legacy-design.css";
+@import "./phoenix-overrides.css";
+@import "./fonts.css";

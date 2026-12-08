@@ -1,5 +1,6 @@
 import type { ApiErrorBody } from "@phoenix/shared";
 import type { ErrorRequestHandler, RequestHandler, Response } from "express";
+import { MulterError } from "multer";
 import { ZodError, z } from "zod";
 
 import { AppError } from "../lib/errors";
@@ -40,6 +41,13 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, _next) => {
 
   if (err instanceof ZodError) {
     return send(res, 422, "VALIDATION_ERROR", "Some fields are invalid", z.flattenError(err));
+  }
+
+  if (err instanceof MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return send(res, 413, "PAYLOAD_TOO_LARGE", "Uploaded file exceeds the 5 MB limit");
+    }
+    return send(res, 400, "BAD_REQUEST", err.message);
   }
 
   // Errors from express.json(): malformed JSON or an oversized body.

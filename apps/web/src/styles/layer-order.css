@@ -1,0 +1,8 @@
+/*
+ * Cascade-layer order, in a file of its own so it reaches the browser first.
+ * Turbopack drops a layer statement that sits beside @import rules (as it did in
+ * globals.css), and the first layer the browser meets is the weakest. Without this,
+ * Bootstrap lost to Tailwind's preflight, so `.h-100` on an <img> fell back to
+ * `height: auto` and the photos stopped filling their frames.
+ */
+@layer properties, theme, base, bootstrap, components, utilities;

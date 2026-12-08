@@ -1,0 +1,709 @@
+/* ==========================================================================
+   Phoenix Library — Brand Palette (#63252D dominant), Typography & Polish
+   Palette: #63252D (Burgundy), #25211F (Charcoal), #F3EDE2 (Parchment),
+            #FFFFFF (White), #176B46 (Emerald Green), #D12C3B (Crimson)
+   ========================================================================== */
+
+:root {
+  --background: #f3ede2;
+  --foreground: #25211f;
+  --card: #ffffff;
+  --card-foreground: #25211f;
+  --popover: #ffffff;
+  --popover-foreground: #25211f;
+  --primary: #63252d;
+  --primary-foreground: #ffffff;
+  --secondary: #eae1d2;
+  --secondary-foreground: #25211f;
+  --muted: #eae1d2;
+  --muted-foreground: #5c514b;
+  --accent: #f4e7e8;
+  --accent-foreground: #63252d;
+  --destructive: #d12c3b;
+  --destructive-foreground: #ffffff;
+  --border: #ddd0be;
+  --input: #d4c5b0;
+  --ring: #63252d;
+
+  --espresso: #25211f;
+  --espresso-foreground: #f3ede2;
+  --copper: #63252d;
+  --gold: #e8d4b8;
+  --ivory: #f3ede2;
+  --olive: #176b46;
+
+  --status-available: #176b46;
+  --status-reserved: #9a5b13;
+  --status-rare: #d12c3b;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #25211f;
+  --sidebar-primary: #63252d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3ede2;
+  --sidebar-accent-foreground: #63252d;
+  --sidebar-border: #ddd0be;
+  --sidebar-ring: #63252d;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #25211f;
+  --foreground: #f3ede2;
+  --card: #2e2726;
+  --card-foreground: #f3ede2;
+  --popover: #332a29;
+  --popover-foreground: #f3ede2;
+  --primary: #63252d;
+  --primary-foreground: #ffffff;
+  --secondary: #3a2a2d;
+  --secondary-foreground: #f3ede2;
+  --muted: #332829;
+  --muted-foreground: #cfc2b4;
+  --accent: #4d242a;
+  --accent-foreground: #f3ede2;
+  --destructive: #d12c3b;
+  --destructive-foreground: #ffffff;
+  --border: #4a3639;
+  --input: #553f43;
+  --ring: #e7b8be;
+
+  --espresso: #1b1716;
+  --espresso-foreground: #f3ede2;
+  --copper: #e7b8be;
+  --gold: #e8d4b8;
+  --ivory: #f3ede2;
+  --olive: #3fb47f;
+
+  --status-available: #3fb47f;
+  --status-reserved: #eab364;
+  --status-rare: #f26673;
+
+  --sidebar: #2b2423;
+  --sidebar-foreground: #f3ede2;
+  --sidebar-primary: #63252d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3f2327;
+  --sidebar-accent-foreground: #f3ede2;
+  --sidebar-border: #4a3639;
+  --sidebar-ring: #e7b8be;
+}
+
+html[lang="en"] {
+  --font-active-display: var(--font-en-display);
+  --font-active-body: var(--font-en-body);
+}
+
+html[lang="ar"] {
+  --font-active-display: var(--font-ar-display);
+  --font-active-body: var(--font-ar-body);
+}
+
+/* Browser surfaces & base polish */
+::selection {
+  background-color: #63252d;
+  color: #ffffff;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--ring);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.phx-skip-link {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background-color: #63252d;
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(37, 33, 31, 0.35);
+  transform: translateY(-160%);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.phx-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #e8d4b8;
+  outline-offset: 2px;
+}
+
+/* Password field with a show/hide toggle at the inline end (left in RTL). */
+.phx-password {
+  position: relative;
+}
+.phx-password .phx-password-input {
+  padding-inline-end: 2.5rem;
+}
+/* Passwords are typed left-to-right (like emails) so symbols don't jump to the wrong end when
+   revealed; physical padding keeps room for the toggle, which sits on the left in RTL. */
+[dir="rtl"] .phx-password .phx-password-input {
+  direction: ltr;
+  text-align: right;
+  padding-left: 2.5rem;
+  padding-right: 0.75rem;
+}
+.phx-password-input::-ms-reveal,
+.phx-password-input::-ms-clear {
+  display: none;
+}
+.phx-password-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  border: 0;
+  border-radius: 0 0.375rem 0.375rem 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+[dir="rtl"] .phx-password-toggle {
+  border-radius: 0.375rem 0 0 0.375rem;
+}
+.phx-password-toggle:hover {
+  color: var(--foreground);
+}
+.phx-password-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.phx-password-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The skip-link target takes focus programmatically; it needs no ring of its own. */
+#main-content:focus {
+  outline: none;
+}
+
+/* Emails, phone numbers and links are Latin-script: type them left-to-right on Arabic pages,
+   while keeping them aligned with the right-aligned Arabic labels above them. */
+[dir="rtl"] input:is([type="email"], [type="tel"], [type="url"]) {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Scrollbars carry the palette instead of the OS default. */
+html {
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) var(--background);
+}
+
+/* Dominant #63252D Architectural Bands & Scrims */
+.editorial-band {
+  background: linear-gradient(155deg, #63252d 0%, #48181f 100%);
+  color: #f3ede2;
+}
+
+.burgundy-band {
+  background: linear-gradient(135deg, #63252d 0%, #3e151b 100%);
+  color: #ffffff;
+  border: 1px solid rgba(243, 237, 226, 0.22);
+}
+
+.dark .burgundy-band {
+  background: linear-gradient(135deg, #63252d 0%, #331318 100%);
+  border: 1px solid rgba(243, 237, 226, 0.25);
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(37, 33, 31, 0.94) 0%,
+    rgba(99, 37, 45, 0.56) 54%,
+    rgba(37, 33, 31, 0.28) 100%
+  );
+}
+
+.event-card-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(37, 33, 31, 0.96) 0%,
+    rgba(99, 37, 45, 0.48) 54%,
+    rgba(37, 33, 31, 0.2) 100%
+  );
+}
+
+.photo-scrim {
+  background: linear-gradient(to top, rgba(37, 33, 31, 0.9) 0%, rgba(99, 37, 45, 0.35) 60%, transparent 100%);
+}
+
+/* Dark-mode text/border contrast so #63252D stays dominant on surfaces without hurting WCAG AA on dark canvas */
+.dark .text-primary {
+  color: #e7b8be;
+}
+
+.dark .group:hover .group-hover\:text-primary,
+.dark .hover\:text-primary:hover {
+  color: #e7b8be;
+}
+
+.dark nav .active {
+  color: #e7b8be;
+}
+
+.dark nav .active::after {
+  background-color: #e7b8be;
+}
+
+.dark .border-primary {
+  border-color: #9e4752;
+}
+
+.dark .hover\:border-primary:hover {
+  border-color: #9e4752;
+}
+
+/* Semantic Status Pills */
+.phx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  padding: 0.15rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.phx-badge-primary {
+  background-color: #63252d;
+  color: #ffffff;
+}
+
+.phx-badge-success {
+  background-color: rgba(23, 107, 70, 0.14);
+  color: #176b46;
+}
+
+.dark .phx-badge-success {
+  background-color: rgba(63, 180, 127, 0.18);
+  color: #6fe0aa;
+}
+
+.phx-badge-danger {
+  background-color: rgba(209, 44, 59, 0.14);
+  color: #b41e2c;
+}
+
+.dark .phx-badge-danger {
+  background-color: rgba(209, 44, 59, 0.22);
+  color: #ff8a95;
+}
+
+.phx-badge-neutral {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+/* Bootstrap bindings */
+@layer components {
+  :root,
+  .dark {
+    --bs-body-color: var(--foreground);
+    --bs-body-bg: var(--background);
+    --bs-border-color: var(--border);
+    --bs-body-font-family: var(--font-active-body);
+    --bs-link-color: var(--primary);
+  }
+  .btn {
+    --bs-btn-color: var(--foreground);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--foreground);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-focus-box-shadow: none;
+  }
+  .form-control {
+    color: var(--foreground);
+    background-color: var(--background);
+    border-color: var(--input);
+  }
+  .form-control:focus {
+    color: var(--foreground);
+    background-color: var(--background);
+    border-color: var(--ring);
+    box-shadow: none;
+  }
+  .form-control::placeholder {
+    color: var(--muted-foreground);
+  }
+  .card {
+    --bs-card-bg: var(--card);
+    --bs-card-color: var(--card-foreground);
+    --bs-card-border-color: var(--border);
+  }
+  .table {
+    --bs-table-color: var(--foreground);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  img,
+  svg {
+    vertical-align: middle;
+  }
+}
+
+/* Utility classes used in Next.js pages that were not part of the frozen legacy CSS bundle */
+@layer utilities {
+  .bg-secondary\/50 {
+    background-color: color-mix(in oklab, var(--secondary) 50%, transparent);
+  }
+  .hover\:bg-white\/10:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .border-s-2 {
+    border-inline-start-width: 2px;
+  }
+  .end-4 {
+    inset-inline-end: 1rem;
+  }
+  .inset-x-6 {
+    inset-inline: 1.5rem;
+  }
+  .bottom-6 {
+    bottom: 1.5rem;
+  }
+  .text-start {
+    text-align: start;
+  }
+  @media (min-width: 640px) {
+    .sm\:text-start {
+      text-align: start;
+    }
+  }
+  .gap-1\.5 {
+    gap: 0.375rem;
+  }
+  .space-y-1\.5 > :not(:last-child) {
+    margin-block-end: 0.375rem;
+  }
+  .space-y-6 > :not(:last-child) {
+    margin-block-end: 1.5rem;
+  }
+  .p-0\.5 {
+    padding: 0.125rem;
+  }
+  .px-2\.5 {
+    padding-inline: 0.625rem;
+  }
+  .py-0\.5 {
+    padding-block: 0.125rem;
+  }
+  .py-1\.5 {
+    padding-block: 0.375rem;
+  }
+  .py-2\.5 {
+    padding-block: 0.625rem;
+  }
+  .mt-0\.5 {
+    margin-top: 0.125rem;
+  }
+  .mt-1\.5 {
+    margin-top: 0.375rem;
+  }
+  .mt-2\.5 {
+    margin-top: 0.625rem;
+  }
+  .h-1\.5 {
+    height: 0.375rem;
+  }
+  .h-3\.5 {
+    height: 0.875rem;
+  }
+  .w-3\.5 {
+    width: 0.875rem;
+  }
+  .h-24 {
+    height: 6rem;
+  }
+  .h-32 {
+    height: 8rem;
+  }
+  .w-36 {
+    width: 9rem;
+  }
+  .w-56 {
+    width: 14rem;
+  }
+  .min-w-48 {
+    min-width: 12rem;
+  }
+  .bg-card\/95 {
+    background-color: color-mix(in oklab, var(--card) 95%, transparent);
+  }
+  .border-destructive\/40 {
+    border-color: color-mix(in oklab, var(--destructive) 40%, transparent);
+  }
+  .border-gold\/45 {
+    border-color: color-mix(in oklab, var(--gold) 45%, transparent);
+  }
+  .focus\:border-gold\/70:focus {
+    border-color: color-mix(in oklab, var(--gold) 70%, transparent);
+  }
+  .min-h-\[420px\] {
+    min-height: 420px;
+  }
+  .min-h-\[60vh\] {
+    min-height: 60vh;
+  }
+  .min-h-\[calc\(100svh-4\.5rem\)\] {
+    min-height: calc(100svh - 4.5rem);
+  }
+  .max-h-\[90vh\] {
+    max-height: 90vh;
+  }
+  .leading-\[1\.12\] {
+    line-height: 1.12;
+  }
+  .tracking-\[0\.16em\] {
+    letter-spacing: 0.16em;
+  }
+  .tracking-\[0\.18em\] {
+    letter-spacing: 0.18em;
+  }
+  .tracking-\[0\.2em\] {
+    letter-spacing: 0.2em;
+  }
+  .object-\[center_22\%\] {
+    object-position: center 22%;
+  }
+  @media (min-width: 640px) {
+    .sm\:col-span-3 {
+      grid-column: span 3 / span 3;
+    }
+  }
+  @media (min-width: 768px) {
+    .md\:col-span-1 {
+      grid-column: span 1 / span 1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .lg\:block {
+      display: block;
+    }
+    .lg\:flex-col {
+      flex-direction: column;
+    }
+    .lg\:col-span-3 {
+      grid-column: span 3 / span 3;
+    }
+    .lg\:col-span-9 {
+      grid-column: span 9 / span 9;
+    }
+    .lg\:overflow-visible {
+      overflow: visible;
+    }
+    .lg\:pb-0 {
+      padding-bottom: 0;
+    }
+    .lg\:sticky {
+      position: sticky;
+    }
+    .lg\:top-24 {
+      top: 6rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .xl\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .xl\:col-span-10 {
+      grid-column: span 10 / span 10;
+    }
+  }
+  .group:hover .group-hover\:mt-1\.5,
+  .group:focus .group-focus\:mt-1\.5,
+  .group:focus-visible .group-focus-visible\:mt-1\.5 {
+    margin-top: 0.375rem;
+  }
+  .group:hover .group-hover\:mt-2\.5,
+  .group:focus .group-focus\:mt-2\.5,
+  .group:focus-within .group-focus-within\:mt-2\.5 {
+    margin-top: 0.625rem;
+  }
+  .group:focus .group-focus\:scale-110 {
+    transform: scale(1.1);
+  }
+  .group:focus .group-focus\:grid-rows-\[1fr\] {
+    grid-template-rows: 1fr;
+  }
+  .group:focus .group-focus\:opacity-100 {
+    opacity: 1;
+  }
+  .group:focus .group-focus\:hidden {
+    display: none;
+  }
+
+  /* Used by components but missing from the frozen bundle (they silently did nothing). */
+  .gap-2\.5 {
+    gap: 0.625rem;
+  }
+  .animate-spin {
+    animation: phx-spin 1s linear infinite;
+  }
+  .p-1\.5 {
+    padding: 0.375rem;
+  }
+  .space-y-1 > :not(:last-child) {
+    margin-block-end: 0.25rem;
+  }
+  .bg-destructive\/10 {
+    background-color: color-mix(in oklab, var(--destructive) 10%, transparent);
+  }
+  .hover\:bg-secondary:hover {
+    background-color: var(--secondary);
+  }
+  .hover\:bg-white:hover {
+    background-color: #ffffff;
+  }
+  @media (min-width: 1024px) {
+    .lg\:w-100 {
+      width: 100%;
+    }
+  }
+
+  /* Radix tabs: the selected tab had no visible state. */
+  .data-\[state\=active\]\:bg-primary[data-state="active"] {
+    background-color: var(--primary);
+  }
+  .data-\[state\=active\]\:text-primary-foreground[data-state="active"] {
+    color: var(--primary-foreground);
+  }
+}
+
+/* Radix dialog / sheet / accordion enter-exit motion (tailwindcss-animate class names).
+   Transforms only; centring uses the separate `translate` property, so nothing jumps. */
+@keyframes phx-enter {
+  from {
+    opacity: var(--phx-enter-opacity, 1);
+    transform: translate3d(var(--phx-enter-x, 0), var(--phx-enter-y, 0), 0) scale(var(--phx-enter-scale, 1));
+  }
+}
+
+@keyframes phx-exit {
+  to {
+    opacity: var(--phx-exit-opacity, 1);
+    transform: translate3d(var(--phx-exit-x, 0), var(--phx-exit-y, 0), 0) scale(var(--phx-exit-scale, 1));
+  }
+}
+
+@keyframes phx-accordion-up {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+[data-state="open"].data-\[state\=open\]\:animate-in {
+  animation: phx-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-state="closed"].data-\[state\=closed\]\:animate-out {
+  animation: phx-exit 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+[data-state="open"].data-\[state\=open\]\:fade-in-0 {
+  --phx-enter-opacity: 0;
+}
+[data-state="closed"].data-\[state\=closed\]\:fade-out-0 {
+  --phx-exit-opacity: 0;
+}
+[data-state="open"].data-\[state\=open\]\:zoom-in-95 {
+  --phx-enter-scale: 0.96;
+}
+[data-state="closed"].data-\[state\=closed\]\:zoom-out-95 {
+  --phx-exit-scale: 0.96;
+}
+[data-state="open"].data-\[state\=open\]\:slide-in-from-right {
+  --phx-enter-x: 100%;
+}
+[data-state="closed"].data-\[state\=closed\]\:slide-out-to-right {
+  --phx-exit-x: 100%;
+}
+[data-state="open"].data-\[state\=open\]\:slide-in-from-left {
+  --phx-enter-x: -100%;
+}
+[data-state="closed"].data-\[state\=closed\]\:slide-out-to-left {
+  --phx-exit-x: -100%;
+}
+[data-state="open"].data-\[state\=open\]\:slide-in-from-top {
+  --phx-enter-y: -100%;
+}
+[data-state="closed"].data-\[state\=closed\]\:slide-out-to-top {
+  --phx-exit-y: -100%;
+}
+[data-state="open"].data-\[state\=open\]\:slide-in-from-bottom {
+  --phx-enter-y: 100%;
+}
+[data-state="closed"].data-\[state\=closed\]\:slide-out-to-bottom {
+  --phx-exit-y: 100%;
+}
+[data-state="closed"].data-\[state\=closed\]\:animate-accordion-up {
+  animation: phx-accordion-up 0.15s ease-out;
+}
+
+/* Reduced motion keeps the state change (a quick fade) but drops travel and scale. */
+@media (prefers-reduced-motion: reduce) {
+  [data-state] {
+    --phx-enter-x: 0;
+    --phx-enter-y: 0;
+    --phx-enter-scale: 1;
+    --phx-exit-x: 0;
+    --phx-exit-y: 0;
+    --phx-exit-scale: 1;
+  }
+  [class*="group-hover:scale-"],
+  [class*="group-focus:scale-"] {
+    scale: none !important;
+  }
+  /* A loading spinner still signals progress; just slow it right down. */
+  .animate-spin {
+    animation-duration: 2.5s;
+  }
+}
+
+@keyframes phx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Accordion smooth CSS height reveal */
+@keyframes phx-accordion-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-state="open"].data-\[state\=open\]\:animate-accordion-down {
+  animation: phx-accordion-down 0.2s ease-out;
+}

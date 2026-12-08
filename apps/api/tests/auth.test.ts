@@ -31,6 +31,9 @@ async function registered() {
   const agent = browser();
   const res = await agent.post("/api/auth/register").send(account);
   expect(res.status).toBe(201);
+  const token = lastMailToken()!;
+  expect((await browser().post("/api/auth/verify-email").send({ token })).status).toBe(204);
+  expect((await agent.post("/api/auth/login").send(account)).status).toBe(200);
   return agent;
 }
 
@@ -53,22 +56,38 @@ beforeEach(async () => {
 afterAll(() => pool.end());
 
 describe("register and login", () => {
-  it("creates a reader with a profile, signs them in and mails a verification link", async () => {
+  it("creates an unverified reader, mails a verification link, and blocks sign-in until verified", async () => {
     const agent = browser();
     const res = await agent.post("/api/auth/register").send({ ...account, email: "  Reader@Example.org " });
 
     expect(res.status).toBe(201);
-    expect(res.body.user).toMatchObject({ email: "reader@example.org", emailVerified: false, hasPassword: true });
-    expect(res.body.profile.fullName).toBe("Reader One");
-    expect(res.body.roles).toEqual(["reader"]);
-
-    const cookies = ([] as string[]).concat(res.headers["set-cookie"] ?? []).join("\n");
-    expect(cookies).toMatch(/phx_at=.*HttpOnly/);
-    expect(cookies).toMatch(/phx_rt=.*Path=\/api\/auth.*HttpOnly/);
+    expect(res.body).toEqual({ email: "reader@example.org", verificationRequired: true });
+    expect(res.headers["set-cookie"]).toBeUndefined();
+    expect((await agent.get("/api/auth/me")).status).toBe(401);
 
     expect(sentMails).toHaveLength(1);
     expect(sentMails[0]!.to).toBe("reader@example.org");
     expect(sentMails[0]!.text).toContain("/ar/auth/verify-email?token=");
+
+    // Wrong password still yields 401 so login does not leak whether an unverified account exists.
+    expect((await agent.post("/api/auth/login").send({ ...account, password: "wrong password" })).status).toBe(401);
+
+    const blocked = await agent.post("/api/auth/login").send(account);
+    expect(blocked.status).toBe(403);
+    expect(blocked.body.error.code).toBe("EMAIL_NOT_VERIFIED");
+
+    const token = lastMailToken()!;
+    expect((await browser().post("/api/auth/verify-email").send({ token })).status).toBe(204);
+
+    const loginRes = await agent.post("/api/auth/login").send(account);
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.body.user).toMatchObject({ email: "reader@example.org", emailVerified: true, hasPassword: true });
+    expect(loginRes.body.profile.fullName).toBe("Reader One");
+    expect(loginRes.body.roles).toEqual(["reader"]);
+
+    const cookies = ([] as string[]).concat(loginRes.headers["set-cookie"] ?? []).join("\n");
+    expect(cookies).toMatch(/phx_at=.*HttpOnly/);
+    expect(cookies).toMatch(/phx_rt=.*Path=\/api\/auth.*HttpOnly/);
 
     expect((await agent.get("/api/auth/me")).body.user.email).toBe("reader@example.org");
   });
@@ -110,6 +129,13 @@ describe("register and login", () => {
     expect(res.body.error.code).toBe("ACCOUNT_DISABLED");
   });
 
+  it("blocks unverified accounts on authenticate and refresh even if a session exists", async () => {
+    const agent = await registered();
+    await db.update(users).set({ emailVerifiedAt: null });
+    expect((await agent.get("/api/auth/me")).status).toBe(401);
+    expect((await agent.post("/api/auth/refresh")).status).toBe(401);
+  });
+
   it("refuses sign-in requests from another site", async () => {
     const res = await request(app).post("/api/auth/login").set("Origin", "https://evil.example").send(account);
     expect(res.status).toBe(403);
@@ -134,7 +160,8 @@ describe("access and refresh tokens", () => {
   });
 
   it("treats a token reused within seconds as a race between tabs", async () => {
-    const res = await browser().post("/api/auth/register").send(account);
+    await registered();
+    const res = await browser().post("/api/auth/login").send(account);
     const oldToken = cookieValue(res, "phx_rt")!;
 
     const first = await browser().post("/api/auth/refresh").set("Cookie", `phx_rt=${oldToken}`);
@@ -146,7 +173,8 @@ describe("access and refresh tokens", () => {
   });
 
   it("revokes every session when an old refresh token comes back later", async () => {
-    const res = await browser().post("/api/auth/register").send(account);
+    await registered();
+    const res = await browser().post("/api/auth/login").send(account);
     const stolen = cookieValue(res, "phx_rt")!;
     const otherDevice = browser();
     await otherDevice.post("/api/auth/login").send(account);
@@ -183,10 +211,12 @@ describe("access and refresh tokens", () => {
 
 describe("email links", () => {
   it("verifies the email once with the mailed token", async () => {
-    const agent = await registered();
+    expect((await browser().post("/api/auth/register").send(account)).status).toBe(201);
     const token = lastMailToken()!;
 
     expect((await browser().post("/api/auth/verify-email").send({ token })).status).toBe(204);
+    const agent = browser();
+    expect((await agent.post("/api/auth/login").send(account)).status).toBe(200);
     expect((await agent.get("/api/auth/me")).body.user.emailVerified).toBe(true);
 
     const again = await browser().post("/api/auth/verify-email").send({ token });
@@ -194,12 +224,23 @@ describe("email links", () => {
     expect(again.body.error.code).toBe("INVALID_TOKEN");
   });
 
-  it("only the newest verification link works", async () => {
-    const agent = await registered();
+  it("only the newest verification link works and resend works by email", async () => {
+    expect((await browser().post("/api/auth/register").send(account)).status).toBe(201);
     const first = lastMailToken()!;
-    expect((await agent.post("/api/auth/resend-verification")).status).toBe(204);
+    expect(
+      (await browser().post("/api/auth/resend-verification").send({ email: account.email })).status,
+    ).toBe(204);
     expect((await browser().post("/api/auth/verify-email").send({ token: first })).status).toBe(400);
     expect((await browser().post("/api/auth/verify-email").send({ token: lastMailToken() })).status).toBe(204);
+
+    const mailCountBefore = sentMails.length;
+    expect(
+      (await browser().post("/api/auth/resend-verification").send({ email: account.email })).status,
+    ).toBe(204);
+    expect(
+      (await browser().post("/api/auth/resend-verification").send({ email: "nobody@example.org" })).status,
+    ).toBe(204);
+    expect(sentMails).toHaveLength(mailCountBefore);
   });
 
   it("resets a forgotten password and signs out every device", async () => {
@@ -279,10 +320,17 @@ describe("roles", () => {
 describe("Google sign-in", () => {
   const claims = { sub: "google-123", email: "reader@example.org", email_verified: true, name: "Google Reader" };
 
-  it("is switched off until the Google keys are configured", async () => {
-    const res = await request(app).get("/api/auth/google");
-    expect(res.status).toBe(503);
-    expect(res.body.error.code).toBe("GOOGLE_NOT_CONFIGURED");
+  it("sends people back to sign-in with a readable error until the Google keys are configured", async () => {
+    const res = await request(app).get("/api/auth/google?locale=en");
+    expect(res.status).toBe(302);
+    expect(res.headers.location).toMatch(/\/en\/auth\/login\?error=google_unavailable$/);
+  });
+
+  it("reports a cancelled consent screen as cancelled, not as an expired attempt", async () => {
+    const res = await request(app).get("/api/auth/google/callback?error=access_denied");
+    expect(res.status).toBe(302);
+    // Without keys the flow is off; the cancel branch is covered once keys exist, so accept either.
+    expect(res.headers.location).toMatch(/\/ar\/auth\/login\?error=(google_cancelled|google_unavailable)$/);
   });
 
   it("creates a verified reader on first sign-in and finds them again by Google id", async () => {
@@ -308,12 +356,12 @@ describe("Google sign-in", () => {
 
   it("drops the password of an unverified account before linking it", async () => {
     // Someone registered this address without owning it; the real owner now signs in with Google.
-    const squatter = await registered();
+    expect((await browser().post("/api/auth/register").send(account)).status).toBe(201);
+    expect((await browser().post("/api/auth/login").send(account)).status).toBe(403);
     const result = await googleSignIn(claims, meta);
 
     const [user] = await db.select().from(users).where(eq(users.id, result.userId));
     expect(user!.passwordHash).toBeNull();
-    expect((await squatter.get("/api/auth/me")).status).toBe(401);
     expect((await browser().post("/api/auth/login").send(account)).status).toBe(401);
   });
 

@@ -6,10 +6,13 @@ import { pinoHttp } from "pino-http";
 import { logger } from "./lib/logger";
 import { verifyOrigin } from "./middlewares/csrf";
 import { errorHandler, notFoundHandler } from "./middlewares/error-handler";
+import { adminRouter } from "./modules/admin/admin.routes";
 import { authRouter } from "./modules/auth/auth.routes";
 import { catalogRouter } from "./modules/catalog/catalog.routes";
 import { contentRouter } from "./modules/content/content.routes";
+import { formsRouter } from "./modules/forms/forms.routes";
 import { healthRouter } from "./modules/health/health.routes";
+import { readerRouter } from "./modules/reader/reader.routes";
 import { siteRouter } from "./modules/site/site.routes";
 
 export function createApp() {
@@ -32,6 +35,9 @@ export function createApp() {
   api.use(catalogRouter);
   api.use(contentRouter);
   api.use(siteRouter);
+  api.use(formsRouter);
+  api.use(readerRouter);
+  api.use("/admin", adminRouter);
   app.use("/api", api);
 
   app.use(notFoundHandler);

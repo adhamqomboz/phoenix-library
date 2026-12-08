@@ -1,5 +1,14 @@
 import type { Request, RequestHandler, Response } from "express";
-import { decodeIdToken, generateCodeVerifier, generateState } from "arctic";
+import {
+  ArcticFetchError,
+  OAuth2RequestError,
+  UnexpectedErrorResponseBodyError,
+  UnexpectedResponseError,
+  decodeIdToken,
+  generateCodeVerifier,
+  generateState,
+} from "arctic";
+import { ZodError } from "zod";
 
 import { env } from "../../config/env";
 import {
@@ -24,7 +33,7 @@ async function signedIn(res: Response, status: number, result: { userId: string;
 }
 
 export const register: RequestHandler = async (req, res) => {
-  await signedIn(res, 201, await auth.register(req.body, meta(req)));
+  res.status(201).json(await auth.register(req.body));
 };
 
 export const login: RequestHandler = async (req, res) => {
@@ -64,7 +73,7 @@ export const verifyEmail: RequestHandler = async (req, res) => {
 };
 
 export const resendVerification: RequestHandler = async (req, res) => {
-  await auth.sendVerificationEmail(req.user!.id);
+  await auth.resendVerification(req.body.email);
   res.status(204).end();
 };
 
@@ -88,27 +97,54 @@ export const changePassword: RequestHandler = async (req, res) => {
 // Google (authorization code flow with state and PKCE)
 // ---------------------------------------------------------------------------
 
-/** Only same-site paths, so the callback cannot be turned into an open redirect. */
-function safeReturnPath(value: unknown) {
-  return typeof value === "string" && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\")
-    ? value
-    : "/ar/reader";
+type Locale = "ar" | "en";
+const oauthLocale = (value: unknown): Locale => (value === "en" ? "en" : "ar");
+
+/**
+ * Only same-site paths, so the callback cannot be turned into an open redirect.
+ * A bare locale root ("/ar", "/en") means "the user's own dashboard", decided after sign-in.
+ */
+function safeReturnPath(value: unknown, locale: Locale = "ar") {
+  const safe =
+    typeof value === "string" && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\");
+  // Never land back on a sign-in/sign-up page after signing in.
+  if (!safe || /^\/(ar|en)\/auth(\/|$)/.test(value)) return `/${locale}`;
+  return value;
+}
+
+const localeOfPath = (path: string): Locale => (path === "/en" || path.startsWith("/en/") ? "en" : "ar");
+const loginError = (locale: Locale, reason: string, detail?: string) =>
+  `${env.APP_URL}/${locale}/auth/login?error=${reason}${detail ? `&detail=${encodeURIComponent(detail)}` : ""}`;
+
+/** A short, secret-free reason for a failed Google callback, for logs (and the page, outside production). */
+function googleFailureDetail(err: unknown): string {
+  if (err instanceof OAuth2RequestError) return `google:${err.code}${err.description ? ` (${err.description})` : ""}`;
+  if (err instanceof ArcticFetchError) return "network: could not reach Google";
+  if (err instanceof UnexpectedErrorResponseBodyError || err instanceof UnexpectedResponseError) {
+    return `google: unexpected response ${err.status}`;
+  }
+  if (err instanceof ZodError) return `claims: ${err.issues.map((i) => i.path.join(".")).join(", ")}`;
+  if (err instanceof AppError) return `app: ${err.code}`;
+  const cause = err instanceof Error ? ((err as Error & { cause?: { code?: string } }).cause?.code ?? err.name) : "unknown";
+  return `server: ${cause}`;
 }
 
 export const googleStart: RequestHandler = (req, res) => {
-  if (!google) throw new AppError(503, "GOOGLE_NOT_CONFIGURED", "Google sign-in is not available yet");
+  const locale = oauthLocale(req.query.locale);
+  // Not configured: send people back to the sign-in page with a readable message, not raw JSON.
+  if (!google) return res.redirect(loginError(locale, "google_unavailable"));
   const state = generateState();
   const verifier = generateCodeVerifier();
   const url = google.createAuthorizationURL(state, verifier, GOOGLE_SCOPES);
   url.searchParams.set("prompt", "select_account");
-  setOAuthCookies(res, { state, verifier, returnTo: safeReturnPath(req.query.returnTo) });
+  setOAuthCookies(res, { state, verifier, returnTo: safeReturnPath(req.query.returnTo, locale) });
   res.redirect(url.toString());
 };
 
 export const googleCallback: RequestHandler = async (req, res) => {
   const returnTo = safeReturnPath(req.cookies?.[OAUTH_RETURN_COOKIE]);
-  const locale = returnTo.startsWith("/en") ? "en" : "ar";
-  const fail = (reason: string) => res.redirect(`${env.APP_URL}/${locale}/auth/login?error=${reason}`);
+  const locale = localeOfPath(returnTo);
+  const fail = (reason: string) => res.redirect(loginError(locale, reason));
 
   const { code, state } = req.query;
   const expectedState = req.cookies?.[OAUTH_STATE_COOKIE];
@@ -116,6 +152,10 @@ export const googleCallback: RequestHandler = async (req, res) => {
   clearOAuthCookies(res);
 
   if (!google) return fail("google_unavailable");
+  // The user pressed "Cancel" on Google's consent screen (or Google refused the request).
+  if (typeof req.query.error === "string") {
+    return fail(req.query.error === "access_denied" ? "google_cancelled" : "google_failed");
+  }
   if (typeof code !== "string" || typeof state !== "string" || !expectedState || !verifier || state !== expectedState) {
     return fail("google_state");
   }
@@ -125,9 +165,14 @@ export const googleCallback: RequestHandler = async (req, res) => {
     const claims = auth.googleClaimsSchema.parse(decodeIdToken(tokens.idToken()));
     const result = await auth.googleSignIn(claims, meta(req));
     setAuthCookies(res, result.tokens.accessToken, result.tokens.refreshToken);
-    res.redirect(`${env.APP_URL}${returnTo}`);
+    // Same landing rule as password sign-in: staff to the admin dashboard, readers to theirs.
+    const isStaff = result.roles.includes("admin") || result.roles.includes("librarian");
+    const target = returnTo === `/${locale}` ? `/${locale}/${isStaff ? "admin" : "reader"}` : returnTo;
+    res.redirect(`${env.APP_URL}${target}`);
   } catch (err) {
-    req.log.warn({ err }, "Google sign-in failed");
-    fail(err instanceof AppError && err.code === "ACCOUNT_DISABLED" ? "account_disabled" : "google_failed");
+    const detail = googleFailureDetail(err);
+    req.log.warn({ err, detail }, "Google sign-in failed");
+    if (err instanceof AppError && err.code === "ACCOUNT_DISABLED") return fail("account_disabled");
+    res.redirect(loginError(locale, "google_failed", env.NODE_ENV === "production" ? undefined : detail));
   }
 };

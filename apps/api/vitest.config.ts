@@ -14,6 +14,10 @@ export default defineConfig({
       NODE_ENV: "test",
       LOG_LEVEL: "silent",
       DATABASE_URL: TEST_DATABASE_URL,
+      // Keep external providers switched off in tests even when a developer's .env has real keys.
+      GOOGLE_CLIENT_ID: "",
+      GOOGLE_CLIENT_SECRET: "",
+      RESEND_API_KEY: "",
     },
   },
 });

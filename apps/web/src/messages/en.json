@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "siteName": "Phoenix Library",
+    "defaultTitle": "Phoenix Library — مكتبة العنقاء",
+    "description": "A Palestinian community cultural library in Gaza preserving rescued literature and free reading access.",
+    "homeTitle": "Phoenix Library Gaza — From the Rubble, Knowledge Rises",
+    "homeDescription": "From Ashes to Knowledge: Gaza's community library for free lending, rescued literature, and cultural life.",
+    "aboutTitle": "About Phoenix Library",
+    "aboutDescription": "The story, founders, mission, and photographic timeline of Phoenix Library in Gaza.",
+    "catalogTitle": "Books Catalog",
+    "catalogDescription": "Search Phoenix Library's bilingual lending catalog by title, author, ISBN, language, and copy availability.",
+    "archiveTitle": "Rescued Books Archive",
+    "archiveDescription": "Digital exhibition preserving the survival stories and provenance of books rescued in Gaza.",
+    "eventsTitle": "Events & Workshops",
+    "eventsDescription": "Join reading circles, children's workshops, and literary gatherings at Phoenix Library.",
+    "journalTitle": "Cultural Journal",
+    "journalDescription": "Essays, book reviews, library news, and reader stories from Gaza.",
+    "podcastTitle": "Phoenix Library Podcast",
+    "podcastDescription": "Cultural conversations, reader voices, and rescued literature stories from Phoenix Library.",
+    "supportTitle": "Support Phoenix Library",
+    "supportDescription": "Support Phoenix Library via the official Chuffed campaign, book donations, volunteering, or partnerships.",
+    "contactTitle": "Contact Us",
+    "contactDescription": "Contact Phoenix Library in Gaza, view FAQs, and connect on Instagram.",
+    "authTitle": "Sign In & Reader Account",
+    "readerTitle": "Reader Dashboard",
+    "adminTitle": "Admin Dashboard"
+  },
+  "common": {
+    "details": "Details",
+    "general": "General",
+    "demo": "Demo",
+    "note": "Note: ",
+    "close": "Close",
+    "loading": "Loading…",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "skipToContent": "Skip to content",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "nav": {
+    "primary": "Primary Navigation",
+    "home": "Home",
+    "catalog": "Catalog",
+    "archive": "Rescued Archive",
+    "events": "Events",
+    "journal": "Journal",
+    "podcast": "Podcast",
+    "about": "About",
+    "support": "Support",
+    "contact": "Contact"
+  },
+  "header": {
+    "tagline": "Gaza · Palestine",
+    "toLight": "Switch to Light Mode",
+    "toDark": "Switch to Dark Mode",
+    "light": "Light",
+    "dark": "Dark",
+    "switchLanguage": "Switch Language",
+    "otherLanguage": "العربية",
+    "myAccount": "Reader",
+    "admin": "Admin",
+    "signOut": "Sign out",
+    "signIn": "Sign In",
+    "menu": "Menu",
+    "readerDashboard": "Reader Dashboard",
+    "adminDashboard": "Admin Dashboard",
+    "signInOrRegister": "Sign In / Register"
+  },
+  "footer": {
+    "motto": "From the Rubble, Knowledge Rises · Gaza",
+    "about": "A Palestinian community cultural library in Gaza dedicated to rescuing books, preserving cultural memory, and providing free lending for every reader.",
+    "supportCampaign": "Support Official Campaign",
+    "explore": "Explore",
+    "catalog": "Books Catalog",
+    "archive": "Rescued Books Archive",
+    "events": "Events & Workshops",
+    "journal": "Cultural Journal",
+    "podcast": "Podcast",
+    "community": "Community",
+    "story": "Our Story",
+    "support": "Donate, Volunteer & Partner",
+    "contact": "Contact Us",
+    "reader": "Reader Dashboard",
+    "bottom": "Phoenix Library — Non-commercial community lending library · Gaza, Palestine"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has been moved.",
+    "home": "Go home"
+  },
+  "error": {
+    "title": "This page didn't load",
+    "body": "Something went wrong on our end. You can try again or head back home.",
+    "retry": "Try again",
+    "home": "Go home"
+  },
+  "bookCard": {
+    "referenceOnly": "Reference Only",
+    "available": "Available ({count})",
+    "unavailable": "Currently Out"
+  },
+  "eventCard": {
+    "category": {
+      "reading_circle": "Reading Circle",
+      "children": "Children",
+      "workshop": "Workshop",
+      "cinema": "Cinema Night",
+      "other": "Cultural Event"
+    },
+    "seatsLeft": "{left} of {capacity} seats left",
+    "full": "Registration Full",
+    "closed": "Registration Closed",
+    "cancelled": "Event Cancelled",
+    "hoverHint": "Hover for details ↑",
+    "register": "Details & Register",
+    "view": "View Event Details"
+  },
+  "memories": {
+    "eyebrow": "Living Memory Reel · 20 Authentic Photos",
+    "title": "Phoenix Library Photo & Memories Ribbon",
+    "subtitle": "Hover any photograph to pause and read its memory, or click to view full-size.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "home": {
+    "eyebrow": "Phoenix Library · Gaza, Palestine",
+    "title": "From the Rubble, Knowledge Rises",
+    "lead": "A living community sanctuary in Gaza for free book lending, children's reading, cinema nights, and rescuing Palestinian literary heritage.",
+    "exploreBooks": "Explore Books",
+    "keepOpen": "Keep the Doors Open",
+    "stats": {
+      "books": "Titles in Live Catalog",
+      "copies": "Physical Copies Tracked",
+      "rescued": "Documented Rescued Books",
+      "events": "Cultural Events & Circles",
+      "note": "Live counts computed directly from the database (currently includes clearly marked demo catalog entries until full inventory upload)."
+    },
+    "story": {
+      "title": "From Beneath the Rubble to Living Shelves",
+      "body": "Phoenix Library began when Omar Hamad and Ibrahim Al-Masri rescued hundreds of books from Gaza's bombed libraries — including the Red Crescent, Edward Said Library in Beit Lahia, and the Islamic University — carrying them through thirteen displacements in tents until this free sanctuary opened its doors.",
+      "cta": "Read the Full Photo Story"
+    },
+    "featured": {
+      "title": "Featured From Our Shelves",
+      "subtitle": "Browse available lending volumes and rare reference editions.",
+      "all": "View Full Catalog"
+    },
+    "rescued": {
+      "eyebrow": "Rescued Books Documentary Archive",
+      "title": "Every Book Carries a Survival Story",
+      "body": "Gathered from the rubble of the Red Crescent, Edward Said, and Islamic University libraries, sorted by candlelight and safeguarded inside displacement tents — we document each rescued volume's survival story with full copyright respect.",
+      "cta": "Explore Rescued Archive"
+    },
+    "events": {
+      "title": "Cultural Events & Cinema Nights",
+      "subtitle": "Reading circles, poetry nights, cinema screenings for children and adults, and writing workshops.",
+      "all": "All Events",
+      "none": "No upcoming events right now."
+    },
+    "appeal": {
+      "eyebrow": "Keep the Sanctuary Alive",
+      "title": "Help Keep Phoenix Library's Doors Open",
+      "body": "Every service remains strictly free for Gaza's readers and children. Your support via our official Chuffed appeal sustains rent, electricity, internet, and basic stipends for our team of five.",
+      "donate": "Donate via Official Chuffed Appeal",
+      "booksVolunteer": "Donate Books & Volunteer"
+    },
+    "media": {
+      "title": "Media Coverage",
+      "body": "International and Palestinian outlets have covered the founding of Phoenix Library in Gaza."
+    }
+  }
+}
