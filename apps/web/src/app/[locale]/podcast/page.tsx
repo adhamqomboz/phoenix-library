@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { DemoBadge, DemoBanner } from "@/components/ui/DemoNotice";
+import { PageMasthead } from "@/components/layout/PageMasthead";
 import { Photo } from "@/components/ui/Photo";
 import { apiGetOrNull } from "@/lib/api-server";
 import { formatDate, pick } from "@/lib/localized";
@@ -31,40 +32,16 @@ export default async function PodcastPage({ params }: PageProps<"/[locale]/podca
 
   return (
     <div>
-      <section className="editorial-band">
-        <div className="mx-auto d-grid max-w-7xl align-items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-6">
-            <p className="text-xs fw-semibold tracking-widest text-gold uppercase">
-              {l("أصوات من المكتبة", "Voices From the Shelves")}
-            </p>
-            <h1 className="font-editorial mt-3 text-4xl fw-bold text-espresso-foreground sm:text-5xl">
-              {l("بودكاست مكتبة العنقاء", "Phoenix Library Podcast")}
-            </h1>
-            <p className="mt-4 leading-relaxed text-espresso-foreground/85">
-              {l(
-                "مساحة مجهزة لاحتضان تسجيلات البودكاست الثقافي داخل مكتبة العنقاء، ومشاركة حوارات الكتّاب والقراء وقصص الكتب الناجية مع المستمعين حول العالم.",
-                "A dedicated home for Phoenix Library's planned in-library podcast corner — sharing writer interviews, reader voices, and book rescue stories globally.",
-              )}
-            </p>
-          </div>
-          <div className="d-grid grid-cols-2 gap-3 lg:col-span-6">
-            <Photo
-              src={phoenixMedia.coffeeHeadphones.url}
-              alt={l(phoenixMedia.coffeeHeadphones.altAr, phoenixMedia.coffeeHeadphones.altEn)}
-              className="h-64 w-100 rounded-xl border border-gold/30 object-cover sm:h-76"
-              sizes="(min-width: 1024px) 25vw, 50vw"
-              loading="eager"
-            />
-            <Photo
-              src={phoenixMedia.candlelightBooks.url}
-              alt={l(phoenixMedia.candlelightBooks.altAr, phoenixMedia.candlelightBooks.altEn)}
-              className="h-64 w-100 rounded-xl border border-gold/30 object-cover sm:h-76"
-              sizes="(min-width: 1024px) 25vw, 50vw"
-              loading="eager"
-            />
-          </div>
-        </div>
-      </section>
+      <PageMasthead
+        locale={locale}
+        tone="night"
+        title={l("بودكاست مكتبة العنقاء", "Phoenix Library Podcast")}
+        lead={l(
+          "مساحة مجهزة لاحتضان تسجيلات البودكاست الثقافي داخل مكتبة العنقاء، ومشاركة حوارات الكتّاب والقراء وقصص الكتب الناجية مع المستمعين حول العالم.",
+          "A dedicated home for Phoenix Library's planned in-library podcast corner — sharing writer interviews, reader voices, and book rescue stories globally.",
+        )}
+        photos={[phoenixMedia.coffeeHeadphones, phoenixMedia.candlelightBooks]}
+      />
 
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         {episodes.some((e) => e.isDemo) && (
@@ -79,7 +56,10 @@ export default async function PodcastPage({ params }: PageProps<"/[locale]/podca
         )}
         <div className="space-y-5">
           {episodes.map((ep, idx) => (
-            <article key={ep.id} className="d-grid overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-12">
+            <article
+              key={ep.id}
+              className="d-grid overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-12"
+            >
               <div className="h-44 sm:col-span-4 sm:h-auto">
                 <Photo
                   src={ep.imageUrl || (idx % 2 === 0 ? phoenixMedia.emblemWall.url : phoenixMedia.studyTable.url)}

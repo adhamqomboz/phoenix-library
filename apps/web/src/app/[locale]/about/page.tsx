@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { MemoriesRibbon } from "@/components/gallery/MemoriesRibbon";
 import { Button } from "@/components/ui/button";
+import { PageMasthead } from "@/components/layout/PageMasthead";
 import { Photo } from "@/components/ui/Photo";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/localized";
@@ -72,50 +73,40 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
   return (
     <div>
+      <PageMasthead
+        locale={locale}
+        tone="burgundy"
+        title={l("عن مكتبة العنقاء", "About Phoenix Library")}
+        lead={l(
+          "مكتبة العنقاء مبادرة ثقافية مجتمعية في قطاع غزة أسسها عمر حمد وإبراهيم المصري انطلاقاً من جهود إنقاذ الكتب من تحت الأنقاض وإتاحتها مجاناً بالكامل للقرّاء والأطفال والطلاب والباحثين.",
+          "Phoenix Library is a Palestinian community cultural library in Gaza founded by Omar Hamad and Ibrahim Al-Masri, born from rescuing books beneath the rubble and offering free reading access to children, students, and researchers.",
+        )}
+        photos={[phoenixMedia.emblemWall, phoenixMedia.foundersFlag]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="d-grid align-items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="text-xs fw-semibold tracking-widest text-primary uppercase">
-              {l("قصتنا وهويتنا", "Our Story & Mission")}
-            </p>
-            <h1 className="font-editorial mt-2 text-4xl fw-bold sm:text-5xl">
-              {l("عن مكتبة العنقاء", "About Phoenix Library")}
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              {l(
-                "مكتبة العنقاء مبادرة ثقافية مجتمعية في قطاع غزة أسسها عمر حمد وإبراهيم المصري انطلاقاً من جهود إنقاذ الكتب من تحت الأنقاض وإتاحتها مجاناً بالكامل للقرّاء والأطفال والطلاب والباحثين.",
-                "Phoenix Library is a Palestinian community cultural library in Gaza founded by Omar Hamad and Ibrahim Al-Masri, born from rescuing books beneath the rubble and offering free reading access to children, students, and researchers.",
-              )}
-            </p>
-          </div>
-          <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:col-span-6">
-            <Photo
-              src={phoenixMedia.emblemWall.url}
-              alt={l(phoenixMedia.emblemWall.altAr, phoenixMedia.emblemWall.altEn)}
-              className="h-72 w-100 object-cover sm:h-88"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              loading="eager"
-            />
-          </figure>
-        </div>
-
         {/* Photo Collage Strip */}
-        <div className="mt-10 d-grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[phoenixMedia.childrenHall, phoenixMedia.shelvesDesk, phoenixMedia.readerCoffee, phoenixMedia.youngReaders].map(
-            (photo) => (
-              <figure key={photo.url} className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-card">
-                <Photo
-                  src={photo.url}
-                  alt={l(photo.altAr, photo.altEn)}
-                  className="h-100 w-100 object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  sizes="(min-width: 640px) 25vw, 50vw"
-                />
-                <figcaption className="event-card-scrim absolute inset-x-0 bottom-0 p-3 pt-10 text-xs fw-medium text-espresso-foreground">
-                  {l(photo.captionAr, photo.captionEn)}
-                </figcaption>
-              </figure>
-            ),
-          )}
+        <div className="d-grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            phoenixMedia.childrenHall,
+            phoenixMedia.shelvesDesk,
+            phoenixMedia.readerCoffee,
+            phoenixMedia.youngReaders,
+          ].map((photo) => (
+            <figure
+              key={photo.url}
+              className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-card"
+            >
+              <Photo
+                src={photo.url}
+                alt={l(photo.altAr, photo.altEn)}
+                className="h-100 w-100 object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                sizes="(min-width: 640px) 25vw, 50vw"
+              />
+              <figcaption className="event-card-scrim absolute inset-x-0 bottom-0 p-3 pt-10 text-xs fw-medium text-espresso-foreground">
+                {l(photo.captionAr, photo.captionEn)}
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
         <div className="mt-12 d-grid gap-6 md:grid-cols-2">
@@ -140,7 +131,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
 
         <section className="mt-14">
-          <h2 className="font-editorial text-3xl fw-bold">{l("المؤسسون وفريق المكتبة", "Founders & Sanctuary Team")}</h2>
+          <h2 className="font-editorial text-3xl fw-bold">
+            {l("المؤسسون وفريق المكتبة", "Founders & Sanctuary Team")}
+          </h2>
           <div className="mt-6 d-grid align-items-center gap-6 lg:grid-cols-12">
             <figure className="overflow-hidden rounded-2xl border border-border bg-card lg:col-span-5">
               <Photo
@@ -204,9 +197,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
                 />
                 <div className="event-card-scrim absolute inset-0" />
                 <div className="relative z-10 p-6">
-                  <p className="phx-badge phx-badge-primary border border-gold/30">
-                    {l(step.periodAr, step.periodEn)}
-                  </p>
+                  <p className="phx-badge phx-badge-primary border border-gold/30">{l(step.periodAr, step.periodEn)}</p>
                   <h3 className="font-editorial mt-2 text-2xl fw-bold text-espresso-foreground transition-colors duration-300 group-hover:text-gold">
                     {l(step.titleAr, step.titleEn)}
                   </h3>

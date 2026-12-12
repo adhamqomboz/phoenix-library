@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Photo } from "@/components/ui/Photo";
@@ -102,26 +102,14 @@ export function MemoriesRibbon({
   };
 
   return (
-    <section className="editorial-band relative w-100 overflow-hidden border-y border-gold/20 py-16 sm:py-20">
+    <section className="phx-field-burgundy phx-section relative w-100 overflow-hidden">
       <div className="mx-auto w-100 max-w-screen-2xl px-4 sm:px-6 lg:px-10">
         <div className="d-flex flex-wrap align-items-end justify-content-between gap-4">
           <div className="max-w-2xl">
-            <p className="d-inline-flex align-items-center gap-2 text-xs fw-semibold tracking-[0.16em] text-gold uppercase">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t("eyebrow")}</span>
-            </p>
-            <h2 className="font-editorial mt-2 text-3xl fw-bold text-espresso-foreground sm:text-4xl">
-              {title ?? t("title")}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-espresso-foreground/78">
-              {subtitle ?? t("subtitle")}
-            </p>
+            <h2 className="phx-h2 text-espresso-foreground">{title ?? t("title")}</h2>
+            <p className="phx-body mt-4 text-espresso-foreground/80">{subtitle ?? t("subtitle")}</p>
           </div>
-          <Button
-            asChild
-            size="sm"
-            variant="onDark"
-          >
+          <Button asChild size="sm" variant="onDark">
             <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
               <span>@phoenix_library1</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -156,7 +144,7 @@ export function MemoriesRibbon({
           {activeMemory && (
             <div>
               <div className="relative max-h-[64vh] overflow-hidden bg-espresso">
-      <Photo
+                <Photo
                   src={activeMemory.photo.url}
                   alt={l(activeMemory.photo.altAr, activeMemory.photo.altEn)}
                   className="max-h-[64vh] w-100 object-contain"
@@ -166,32 +154,23 @@ export function MemoriesRibbon({
               </div>
               <div className="p-6">
                 <DialogHeader className="text-start">
-                  <p className="text-xs fw-semibold tracking-wider text-gold uppercase">
-                    {l(activeMemory.chapterAr, activeMemory.chapterEn)} · {(activeIndex ?? 0) + 1} / {allLibraryMemories.length}
-                  </p>
                   <DialogTitle className="font-editorial text-2xl fw-bold text-espresso-foreground">
                     {l(activeMemory.photo.captionAr, activeMemory.photo.captionEn)}
                   </DialogTitle>
                   <DialogDescription className="text-sm leading-relaxed text-espresso-foreground/82">
                     {l(activeMemory.storyAr, activeMemory.storyEn)}
                   </DialogDescription>
+                  <p className="text-xs text-gold">
+                    {l(activeMemory.chapterAr, activeMemory.chapterEn)} · {(activeIndex ?? 0) + 1} /{" "}
+                    {allLibraryMemories.length}
+                  </p>
                 </DialogHeader>
                 <div className="mt-5 d-flex align-items-center justify-content-between gap-3">
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="onDark"
-                    onClick={() => step(-1)}
-                  >
+                  <Button type="button" size="sm" variant="onDark" onClick={() => step(-1)}>
                     <ChevronRight className="h-4 w-4 rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
                     <span>{t("previous")}</span>
                   </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="onDark"
-                    onClick={() => step(1)}
-                  >
+                  <Button type="button" size="sm" variant="onDark" onClick={() => step(1)}>
                     <span>{t("next")}</span>
                     <ChevronLeft className="h-4 w-4 rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
                   </Button>

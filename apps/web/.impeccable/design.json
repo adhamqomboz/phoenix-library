@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "title": "Design System: Phoenix Library",
+  "extensions": {
+    "colorMeta": {
+      "burgundy": { "role": "primary", "displayName": "Bookcloth Burgundy", "canonical": "#63252d", "tonalRamp": ["#2a0f13", "#3e151b", "#4f1d24", "#63252d", "#9e4752", "#c97f88", "#e7b8be", "#f4e7e8"] },
+      "burgundy-deep": { "role": "primary", "displayName": "Burgundy Deep", "canonical": "#4f1d24", "tonalRamp": ["#1f0b0e", "#2e1015", "#3e151b", "#4f1d24", "#7a3640", "#a86470", "#d7a3aa", "#f1e2e4"] },
+      "gold": { "role": "secondary", "displayName": "Hairline Gold", "canonical": "#e8d4b8", "tonalRamp": ["#3d3122", "#5e4c35", "#80694b", "#a38a68", "#c5ad8c", "#e8d4b8", "#f2e6d4", "#faf5ec"] },
+      "emerald": { "role": "tertiary", "displayName": "Ledger Emerald", "canonical": "#176b46", "tonalRamp": ["#082a1b", "#0e4029", "#135637", "#176b46", "#2a9163", "#3fb47f", "#8fd9b4", "#e0f5ea"] },
+      "emerald-bright": { "role": "tertiary", "displayName": "Ledger Emerald (on dark)", "canonical": "#3fb47f" },
+      "rose-ink": { "role": "primary", "displayName": "Rose Ink", "canonical": "#e7b8be" },
+      "night": { "role": "neutral", "displayName": "Night", "canonical": "#1b1716", "tonalRamp": ["#0f0d0c", "#1b1716", "#25211f", "#3a2f2d", "#5c514b", "#8f8279", "#cfc2b4", "#f3ede2"] },
+      "charcoal": { "role": "neutral", "displayName": "Charcoal", "canonical": "#25211f" },
+      "parchment": { "role": "neutral", "displayName": "Parchment", "canonical": "#f3ede2", "tonalRamp": ["#4a4238", "#6e6456", "#938775", "#b8ab96", "#d4c5b0", "#ddd0be", "#eae1d2", "#f3ede2"] },
+      "paper-sunk": { "role": "neutral", "displayName": "Paper Sunk", "canonical": "#eae1d2" },
+      "linen-border": { "role": "neutral", "displayName": "Linen Border", "canonical": "#ddd0be" },
+      "ink-muted": { "role": "neutral", "displayName": "Ink Muted", "canonical": "#5c514b" },
+      "ember-card": { "role": "neutral", "displayName": "Ember Card", "canonical": "#2e2726" },
+      "ember-border": { "role": "neutral", "displayName": "Ember Border", "canonical": "#4a3639" },
+      "ash-muted": { "role": "neutral", "displayName": "Ash Muted", "canonical": "#cfc2b4" },
+      "reserved-amber": { "role": "status", "displayName": "Reserved Amber", "canonical": "#9a5b13" },
+      "reserved-amber-bright": { "role": "status", "displayName": "Reserved Amber (on dark)", "canonical": "#eab364" },
+      "rare-red": { "role": "status", "displayName": "Rare Red", "canonical": "#d12c3b" },
+      "rare-red-bright": { "role": "status", "displayName": "Rare Red (on dark)", "canonical": "#f26673" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline and every masthead title. Amiri 700 (Arabic) / Fraunces (English) via --font-active-display; English uses line-height 1.08 and -0.02em." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles; English line-height 1.1, -0.015em." },
+      "title": { "displayName": "Title", "purpose": "Subsection, book and agenda titles." },
+      "lead": { "displayName": "Lead", "purpose": "The line under a display or headline; max 40rem." },
+      "body": { "displayName": "Body", "purpose": "Running text; max 34rem, text-wrap pretty." },
+      "label": { "displayName": "Label", "purpose": "Book category, status, agenda month, ledger notes. Sentence case, normal tracking." },
+      "numeral": { "displayName": "Numeral", "purpose": "Ledger counts, agenda day (3.25rem), the 13-displacements peak (clamp 3.5–6rem). Tabular." }
+    },
+    "shadows": [
+      { "name": "spine-cloth", "value": "inset -6px 0 10px rgba(0,0,0,0.18), inset 2px 0 0 rgba(255,255,255,0.06)", "purpose": "Rounded back of a book spine at rest." },
+      { "name": "spine-pulled", "value": "inset -6px 0 10px rgba(0,0,0,0.18), 0 18px 28px -14px rgba(27,23,22,0.55)", "purpose": "Spine pulled 0.875rem off the shelf on hover/focus." },
+      { "name": "overlap-print", "value": "0 24px 48px -18px rgba(0,0,0,0.6)", "purpose": "Smaller exhibit photo laid over the larger, with a 0.5rem burgundy outline." }
+    ],
+    "motion": [
+      { "name": "phx-ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default easing for every transition and keyframe." },
+      { "name": "phx-rise", "value": "1.1s phx-ease-out; translateY(105%) to 0 inside a clipped line; second line delayed 0.14s", "purpose": "The one authored motion: hero headline rises line by line. Reduced-motion gated." },
+      { "name": "phx-settle", "value": "0.8–0.9s phx-ease-out; opacity 0 + translateY(0.75rem) to rest", "purpose": "Hero lead/actions (0.35s delay) and masthead titles. Reduced-motion gated." },
+      { "name": "phx-breathe", "value": "2.4s phx-ease-out; scale(1.06) desaturated to rest", "purpose": "Hero photograph settles in. Reduced-motion gated." },
+      { "name": "state", "value": "0.2–0.7s; colour 0.2s ease, spine lift 0.45s, cover zoom 0.7s, link gap 0.3s", "purpose": "Hover and focus state changes." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "journey", "value": "900px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on page fields.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Explore books</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.5rem; padding: 0 1.75rem; border-radius: 8px; font-family: var(--font-active-body, 'IBM Plex Sans Arabic', 'DM Sans', system-ui, sans-serif); font-size: 1rem; font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; } .ds-btn:focus-visible { outline: 2px solid var(--ring, #e7b8be); outline-offset: 2px; } .ds-btn-primary { background: #63252d; color: #ffffff; } .ds-btn-primary:hover { background: rgba(99, 37, 45, 0.9); }"
+    },
+    {
+      "name": "Ivory Button",
+      "kind": "button",
+      "refersTo": "button-ivory",
+      "description": "Main action on burgundy and night fields.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-btn-ivory\" href=\"#\">Keep the doors open</a></div>",
+      "css": ".ds-field { background: #63252d; padding: 1.5rem; } .ds-btn-ivory { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1.75rem; border-radius: 8px; background: #f3ede2; color: #25211f; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background-color 0.2s ease; } .ds-btn-ivory:hover { background: #ffffff; } .ds-btn-ivory:focus-visible { outline: 2px solid #e8d4b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "On-dark Button",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Secondary action on dark fields.",
+      "html": "<div class=\"ds-night\"><a class=\"ds-btn-ondark\" href=\"#\">Donate books</a></div>",
+      "css": ".ds-night { background: #1b1716; padding: 1.5rem; } .ds-btn-ondark { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 1.75rem; border-radius: 8px; border: 1px solid rgba(232, 212, 184, 0.5); background: transparent; color: #f3ede2; font-size: 1rem; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; } .ds-btn-ondark:hover { background: rgba(232, 212, 184, 0.15); color: #e8d4b8; } .ds-btn-ondark:focus-visible { outline: 2px solid #e8d4b8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Quiet secondary action beside a section head; arrow gap widens on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">View full catalog <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.9375rem; color: var(--foreground, #f3ede2); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 0.2rem; transition: color 0.2s ease, gap 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-link:hover { color: var(--copper, #e7b8be); gap: 0.8rem; } .ds-link:focus-visible { outline: 2px solid var(--ring, #e7b8be); outline-offset: 2px; } .ds-link svg { width: 1rem; height: 1rem; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Pill for status and the demo-entry marker.",
+      "html": "<span class=\"ds-badge ds-badge-success\">Available</span> <span class=\"ds-badge ds-badge-danger\">Reference only</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 9999px; padding: 0.15rem 0.625rem; font-size: 0.75rem; font-weight: 600; line-height: 1.4; } .ds-badge-success { background: rgba(63, 180, 127, 0.18); color: #6fe0aa; } .ds-badge-danger { background: rgba(209, 44, 59, 0.22); color: #ff8a95; }"
+    },
+    {
+      "name": "Book Cover",
+      "kind": "card",
+      "refersTo": "photo-frame",
+      "description": "Catalog entry: square photo with gold hairline, category rule, display title, status.",
+      "html": "<a class=\"ds-book\" href=\"#\"><figure class=\"ds-photo\"></figure><span class=\"ds-book-cat\">Palestinian fiction</span><h3 class=\"ds-book-title\">Men in the Sun</h3><p class=\"ds-book-author\">Ghassan Kanafani</p><span class=\"ds-book-status\">2 copies available</span></a>",
+      "css": ".ds-book { display: flex; flex-direction: column; width: 14rem; color: #f3ede2; text-decoration: none; } .ds-photo { position: relative; margin: 0 0 1.1rem; aspect-ratio: 3 / 4; background: #1b1716; overflow: hidden; } .ds-photo::after { content: ''; position: absolute; inset: 0.625rem; border: 1px solid color-mix(in srgb, #e8d4b8 55%, transparent); pointer-events: none; } .ds-book-cat { align-self: flex-start; margin-top: 0.6rem; padding-bottom: 0.3rem; border-bottom: 2px solid #e8d4b8; font-size: 0.75rem; font-weight: 600; color: #cfc2b4; } .ds-book-title { margin: 0; font-family: Amiri, Fraunces, Georgia, serif; font-weight: 700; font-size: 1.375rem; line-height: 1.35; transition: color 0.2s ease; } .ds-book:hover .ds-book-title { color: #e7b8be; } .ds-book:focus-visible { outline: 2px solid #e7b8be; outline-offset: 4px; } .ds-book-author { margin: 0.3rem 0 0; font-size: 0.875rem; color: #cfc2b4; } .ds-book-status { margin-top: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: #3fb47f; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Book Spine Shelf",
+      "kind": "custom",
+      "refersTo": "book-spine",
+      "description": "Signature category device: spines on a charcoal rail, pulled on hover.",
+      "html": "<div class=\"ds-shelf\"><a class=\"ds-spine\" href=\"#\"><span class=\"ds-spine-title\">Poetry</span><span class=\"ds-spine-count\">42</span></a><a class=\"ds-spine ds-spine-p\" href=\"#\"><span class=\"ds-spine-title\">History</span><span class=\"ds-spine-count\">31</span></a><a class=\"ds-spine ds-spine-e\" href=\"#\"><span class=\"ds-spine-title\">Children</span><span class=\"ds-spine-count\">58</span></a><a class=\"ds-spine ds-spine-c\" href=\"#\"><span class=\"ds-spine-title\">Novels</span><span class=\"ds-spine-count\">77</span></a></div>",
+      "css": ".ds-shelf { display: flex; align-items: flex-end; gap: 0.375rem; padding-top: 1rem; border-bottom: 0.75rem solid #3b302e; } .ds-spine { --bg: #63252d; --ink: #f3ede2; --band: #e8d4b8; position: relative; flex: 0 0 5rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; min-height: 19rem; padding: 2.25rem 0.5rem 1.6rem; background: var(--bg); color: var(--ink); text-decoration: none; box-shadow: inset -6px 0 10px rgba(0,0,0,0.18), inset 2px 0 0 rgba(255,255,255,0.06); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1); } .ds-spine::before, .ds-spine::after { content: ''; position: absolute; left: 0; right: 0; height: 0.5rem; border-top: 1px solid var(--band); border-bottom: 1px solid var(--band); opacity: 0.7; } .ds-spine::before { top: 0.9rem; } .ds-spine::after { bottom: 0.6rem; } .ds-spine-p { --bg: #f3ede2; --ink: #63252d; --band: #63252d; min-height: 22rem; } .ds-spine-e { --bg: #176b46; min-height: 17rem; flex-basis: 4.5rem; } .ds-spine-c { --bg: #3a2f2d; min-height: 20.5rem; flex-basis: 5.75rem; } .ds-spine:hover, .ds-spine:focus-visible { transform: translateY(-0.875rem); box-shadow: inset -6px 0 10px rgba(0,0,0,0.18), 0 18px 28px -14px rgba(27,23,22,0.55); } .ds-spine:focus-visible { outline: 2px solid #e7b8be; outline-offset: 2px; } .ds-spine-title { writing-mode: vertical-rl; font-family: Amiri, Fraunces, Georgia, serif; font-weight: 700; font-size: 1.375rem; line-height: 1.2; white-space: nowrap; } .ds-spine-count { writing-mode: vertical-rl; font-size: 0.75rem; opacity: 0.85; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Live Ledger",
+      "kind": "custom",
+      "description": "Display-face tabular counts along the hero's lower edge above a gold hairline.",
+      "html": "<ul class=\"ds-ledger\"><li><strong>1,240</strong> books</li><li><strong>312</strong> rescued</li><li><strong>13</strong> displacements</li></ul>",
+      "css": ".ds-ledger { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; padding: 1.25rem 1.5rem 1.5rem; list-style: none; background: #1b1716; border-top: 1px solid rgba(232, 212, 184, 0.28); font-size: 0.875rem; color: rgba(243, 237, 226, 0.78); } .ds-ledger li { display: flex; align-items: baseline; gap: 0.6rem; } .ds-ledger strong { font-family: Amiri, Fraunces, Georgia, serif; font-size: 1.75rem; line-height: 1; color: #f3ede2; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Agenda Row",
+      "kind": "custom",
+      "description": "Events as ledger rows: display day numeral, title, meta, open seats.",
+      "html": "<a class=\"ds-agenda\" href=\"#\"><span class=\"ds-agenda-date\"><span class=\"ds-agenda-day\">17</span><span class=\"ds-agenda-month\">Dec</span></span><span><h3 class=\"ds-agenda-title\">Reading circle: Palestinian fiction</h3><span class=\"ds-agenda-seats\">12 seats open</span></span></a>",
+      "css": ".ds-agenda { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem 1.5rem; align-items: center; padding-block: 1.75rem; border-top: 2px solid #f3ede2; border-bottom: 1px solid #4a3639; color: #f3ede2; text-decoration: none; transition: background-color 0.3s ease, padding 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-agenda:hover, .ds-agenda:focus-visible { background: color-mix(in srgb, #63252d 9%, transparent); padding-inline: 1rem; } .ds-agenda-date { display: grid; justify-items: center; line-height: 1; } .ds-agenda-day { font-family: Amiri, Fraunces, Georgia, serif; font-weight: 700; font-size: 3.25rem; color: #e8d4b8; font-variant-numeric: tabular-nums; } .ds-agenda-month { margin-top: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: #cfc2b4; } .ds-agenda-title { margin: 0; font-family: Amiri, Fraunces, Georgia, serif; font-weight: 700; font-size: 1.5rem; line-height: 1.35; } .ds-agenda-seats { display: block; margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; color: #3fb47f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rescued Shelf",
+    "overview": "The site tells a rescue in the order it happened: rubble, displacement, candlelight, shelves. It does that with drenched fields of colour and type at poster scale, not with a grid of soft cards. Each section takes one field (night, charcoal, burgundy or parchment) and one step of the type scale, and the page reads as a run of rooms rather than a stack of tiles. The palette is the library's own, pushed to full strength: burgundy bookcloth, charcoal and night grounds, parchment type, one gold hairline.\n\nThe density is editorial. Display type is large and sparse, body copy has room around it, and real photographs carry the argument. Every effect is plain CSS (gradients, hairlines, transforms), because most readers are on weak connections in Gaza. The site is Arabic-first and right-to-left, and every composition is conceived RTL and mirrored for English through logical properties. Dark is the default theme. Light must hold the same hierarchy.\n\nThe tone is dignity over spectacle. Rubble and tents appear as the history of the books, never as a plea built on disaster imagery.",
+    "keyCharacteristics": [
+      "Full-bleed drenched fields (burgundy, night, charcoal) alternate section by section. Colour divides the page, not boxes.",
+      "Amiri 700 display at poster scale (up to 6rem) for Arabic and Fraunces for English. IBM Plex Sans Arabic and DM Sans set the text.",
+      "Square photographs with one gold hairline frame inset 0.625rem.",
+      "Book-spine bars are the category device: vertical titles on bookcloth colours with head and tail bands.",
+      "One authored motion: the headline rises line by line. Everything else is a small state transition, and all motion stops under reduced motion.",
+      "Effects are CSS-only, with no new scripts or decorative images."
+    ],
+    "rules": [
+      { "name": "The Field Rule", "body": "A section owns one field colour edge to edge. Sections are separated by changes of field, not by bordered or shadowed containers.", "section": "colors" },
+      { "name": "The Gold Is Thread Rule", "body": "Gold appears as 1px hairlines, bands and type emphasis. It never fills a surface or a button.", "section": "colors" },
+      { "name": "The Two-Theme Rule", "body": "Theme-dependent colour goes through the semantic tokens (`--foreground`, `--muted-foreground`, `--copper`, `--border`, `--status-*`), never through a literal hex. Dark is the default theme, and light must keep the same hierarchy and contrast.", "section": "colors" },
+      { "name": "The Arabic Leading Rule", "body": "Arabic display and headline sizes take the taller line-height (1.22 / 1.3) and zero letter-spacing. Negative tracking is for Latin only.", "section": "typography" },
+      { "name": "The One Step Rule", "body": "Each section uses one display-scale step for its heading. Two poster-scale headings never share a field.", "section": "typography" },
+      { "name": "The Flat Field Rule", "body": "Content does not float. Separate it with a field change, a 1px rule or a 2px foreground top rule (the agenda), never with a card shadow.", "section": "elevation" },
+      { "name": "The Square Photograph Rule", "body": "Every photograph has square corners and carries the single gold hairline. Do not round a photo, and do not stack a second frame on it.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do give each section its own full-bleed field (burgundy, night, charcoal or page) and one heading scale step.",
+      "Do frame every photograph square, with the 1px gold hairline inset 0.625rem.",
+      "Do set display type in `--font-active-display` at 700 so Arabic gets Amiri and English gets Fraunces. Use 1.22–1.3 line-height and zero tracking for Arabic.",
+      "Do write layout with logical properties, and add `[dir]` overrides for anything physical (gradients, arrow nudges).",
+      "Do route theme-dependent colour through the semantic tokens so dark (the default) and light both hold.",
+      "Do style new work with the `phx-*` classes in phoenix-bold.css, or new rules there. Tailwind is not installed. Utility class names exist only if precompiled in legacy-design.css, so a new utility class name renders nothing.",
+      "Do gate every keyframe animation behind `prefers-reduced-motion: no-preference`, and use `--phx-ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for transitions.",
+      "Do use real photographs of the library only. Image files under public/images are placeholders until the library's own photographs arrive.",
+      "Do keep effects CSS-only. Add no decorative images, scripts or web fonts beyond the four self-hosted families."
+    ],
+    "donts": [
+      "Don't lay out sections as grids of equal rounded cards on a warm background. That is the category default this system refuses.",
+      "Don't round or shadow photographs, or put them in bordered cards.",
+      "Don't fill a surface or a button with gold. It is hairline and emphasis only.",
+      "Don't use burgundy as text on dark grounds. Use `--copper`, which resolves to rose-ink in dark.",
+      "Don't put uppercase, letter-spaced label lines (eyebrows or kickers) above headings. The heading carries the section.",
+      "Don't add a second authored motion to the page. The headline rise is the one signature motion, and everything else is a state transition.",
+      "Don't invent testimonials, donor counts or press quotes to fill a band."
+    ]
+  }
+}

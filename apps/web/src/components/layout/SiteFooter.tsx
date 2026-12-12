@@ -14,7 +14,13 @@ export async function SiteFooter({ settings }: { settings: PublicSettings | null
 
   return (
     <footer className="editorial-band border-t border-border">
-      <div className="mx-auto d-grid w-100 max-w-screen-2xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-10">
+      <div className="phx-wrap" style={{ paddingTop: "clamp(3.5rem, 7vw, 6rem)" }}>
+        <p className="phx-footer-close" aria-hidden="true">
+          {pick(locale, "من بين الركام، ", "From the rubble, ")}
+          <span>{pick(locale, "تنهض المعرفة", "knowledge rises")}</span>
+        </p>
+      </div>
+      <div className="mx-auto d-grid w-100 max-w-screen-2xl gap-10 px-4 pb-14 sm:px-6 md:grid-cols-4 lg:px-10">
         <div className="md:col-span-2">
           <div className="d-flex align-items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,21 +64,57 @@ export async function SiteFooter({ settings }: { settings: PublicSettings | null
         <div>
           <h3 className="text-sm fw-semibold text-gold">{t("explore")}</h3>
           <ul className="list-unstyled mt-3 mb-0 space-y-2 text-sm text-espresso-foreground/85">
-            <li><Link href="/catalog" className="hover:text-gold">{t("catalog")}</Link></li>
-            <li><Link href="/archive" className="hover:text-gold">{t("archive")}</Link></li>
-            <li><Link href="/events" className="hover:text-gold">{t("events")}</Link></li>
-            <li><Link href="/journal" className="hover:text-gold">{t("journal")}</Link></li>
-            <li><Link href="/podcast" className="hover:text-gold">{t("podcast")}</Link></li>
+            <li>
+              <Link href="/catalog" className="hover:text-gold">
+                {t("catalog")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/archive" className="hover:text-gold">
+                {t("archive")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/events" className="hover:text-gold">
+                {t("events")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/journal" className="hover:text-gold">
+                {t("journal")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/podcast" className="hover:text-gold">
+                {t("podcast")}
+              </Link>
+            </li>
           </ul>
         </div>
 
         <div>
           <h3 className="text-sm fw-semibold text-gold">{t("community")}</h3>
           <ul className="list-unstyled mt-3 mb-0 space-y-2 text-sm text-espresso-foreground/85">
-            <li><Link href="/about" className="hover:text-gold">{t("story")}</Link></li>
-            <li><Link href="/support" className="hover:text-gold">{t("support")}</Link></li>
-            <li><Link href="/contact" className="hover:text-gold">{t("contact")}</Link></li>
-            <li><Link href="/reader" prefetch={false} className="hover:text-gold">{t("reader")}</Link></li>
+            <li>
+              <Link href="/about" className="hover:text-gold">
+                {t("story")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/support" className="hover:text-gold">
+                {t("support")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-gold">
+                {t("contact")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/reader" prefetch={false} className="hover:text-gold">
+                {t("reader")}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

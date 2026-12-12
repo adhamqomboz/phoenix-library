@@ -7,7 +7,7 @@ import { MemoriesRibbon } from "@/components/gallery/MemoriesRibbon";
 import { apiGetOrNull } from "@/lib/api-server";
 import { pick } from "@/lib/localized";
 import { phoenixMedia } from "@/lib/phoenix-media";
-import { Photo } from "@/components/ui/Photo";
+import { PageMasthead } from "@/components/layout/PageMasthead";
 
 export const dynamic = "force-dynamic";
 
@@ -31,40 +31,17 @@ export default async function EventsListPage({ params }: PageProps<"/[locale]/ev
 
   return (
     <div>
+      <PageMasthead
+        locale={locale}
+        tone="night"
+        title={l("الفعاليات والأمسيات الثقافية", "Events & Workshops")}
+        lead={l(
+          "حلقات قراءة، أمسيات شعرية، عروض سينمائية للأطفال والكبار يتبعها نقاش، ودورات كتابة إبداعية — يُغلق التسجيل تلقائياً فور اكتمال المقاعد.",
+          "Reading circles, poetry evenings, cinema screenings followed by discussions, and creative writing workshops — registration closes automatically at capacity.",
+        )}
+        photos={[phoenixMedia.cinemaNight, phoenixMedia.childrenHall]}
+      />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="mb-10 d-grid align-items-center gap-6 overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-12">
-          <div className="p-7 sm:p-9 lg:col-span-6">
-            <p className="text-xs fw-semibold tracking-widest text-primary uppercase">
-              {l("الحياة الثقافية في غزة", "Cultural Life in Gaza")}
-            </p>
-            <h1 className="font-editorial mt-2 text-4xl fw-bold sm:text-5xl">
-              {l("الفعاليات والأمسيات الثقافية", "Events & Workshops")}
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {l(
-                "حلقات قراءة، أمسيات شعرية، عروض سينمائية للأطفال والكبار يتبعها نقاش، ودورات كتابة إبداعية — يُغلق التسجيل تلقائياً فور اكتمال المقاعد.",
-                "Reading circles, poetry evenings, cinema screenings followed by discussions, and creative writing workshops — registration closes automatically at capacity.",
-              )}
-            </p>
-          </div>
-          <div className="d-grid h-56 grid-cols-2 gap-1 lg:col-span-6 lg:h-64">
-            <Photo
-              src={phoenixMedia.cinemaNight.url}
-              alt={l(phoenixMedia.cinemaNight.altAr, phoenixMedia.cinemaNight.altEn)}
-              className="h-100 w-100 object-cover"
-              sizes="(min-width: 1024px) 22vw, 50vw"
-              loading="eager"
-            />
-            <Photo
-              src={phoenixMedia.childrenHall.url}
-              alt={l(phoenixMedia.childrenHall.altAr, phoenixMedia.childrenHall.altEn)}
-              className="h-100 w-100 object-cover"
-              sizes="(min-width: 1024px) 22vw, 50vw"
-              loading="eager"
-            />
-          </div>
-        </div>
-
         <EventsCatalog events={events} />
       </div>
 

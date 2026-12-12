@@ -1,0 +1,885 @@
+/* ==========================================================================
+   Phoenix Library — bold layer
+   The incumbent palette and faces at full strength: drenched burgundy and
+   charcoal fields, Amiri at poster scale, square photo edges with one gold
+   hairline, book-spine categories. CSS only: nothing here costs bandwidth.
+   ========================================================================== */
+
+:root {
+  --phx-burgundy: #63252d;
+  --phx-burgundy-deep: #4f1d24;
+  --phx-charcoal: #25211f;
+  --phx-night: #1b1716;
+  --phx-parchment: #f3ede2;
+  --phx-emerald: #176b46;
+  --phx-gold: #e8d4b8;
+  --phx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --phx-gutter: clamp(1rem, 4vw, 2.5rem);
+  --phx-section: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* Browser surfaces carry the palette too. */
+html {
+  scrollbar-color: color-mix(in srgb, var(--phx-burgundy) 70%, var(--phx-gold)) transparent;
+}
+a {
+  text-underline-offset: 0.22em;
+}
+
+/* --------------------------------------------------------------- layout */
+.phx-wrap {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: var(--phx-gutter);
+}
+.phx-section {
+  padding-block: var(--phx-section);
+}
+
+/* ----------------------------------------------------------------- type */
+.phx-display,
+.phx-h2,
+.phx-h3 {
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  text-wrap: balance;
+  margin: 0;
+}
+.phx-display {
+  font-size: clamp(3rem, 8.2vw, 6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+html[lang="ar"] .phx-display {
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+.phx-h2 {
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+html[lang="ar"] .phx-h2 {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.phx-h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.25;
+}
+.phx-lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  line-height: 1.75;
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+.phx-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+.phx-muted {
+  color: var(--muted-foreground);
+}
+
+/* Section head: heading and its action share a baseline; generous space above. */
+.phx-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.phx-head > div {
+  max-width: 46rem;
+}
+.phx-head p {
+  margin: 0.85rem 0 0;
+}
+
+/* Text link with an arrow: the quiet secondary action. */
+.phx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.2rem;
+  transition: color 0.2s ease, gap 0.3s var(--phx-ease-out);
+}
+.phx-link:hover {
+  color: var(--copper);
+  gap: 0.8rem;
+}
+.phx-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* --------------------------------------------------------------- photos */
+.phx-photo {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: var(--phx-night);
+}
+.phx-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.phx-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--phx-gold) 55%, transparent);
+  pointer-events: none;
+}
+.phx-photo figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 3.5rem 1.25rem 1.1rem;
+  background: linear-gradient(to top, rgba(27, 23, 22, 0.88), transparent);
+  color: var(--phx-parchment);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ hero */
+.phx-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100svh - 4.5rem);
+  overflow: hidden;
+  background: var(--phx-night);
+  color: var(--phx-parchment);
+  isolation: isolate;
+}
+.phx-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.phx-hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.phx-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--phx-night) 0%, rgba(27, 23, 22, 0.55) 38%, rgba(27, 23, 22, 0) 70%),
+    linear-gradient(to left, rgba(27, 23, 22, 0.9) 0%, rgba(79, 29, 36, 0.62) 48%, rgba(99, 37, 45, 0.25) 100%);
+}
+[dir="ltr"] .phx-hero__scrim {
+  background:
+    linear-gradient(to top, var(--phx-night) 0%, rgba(27, 23, 22, 0.55) 38%, rgba(27, 23, 22, 0) 70%),
+    linear-gradient(to right, rgba(27, 23, 22, 0.9) 0%, rgba(79, 29, 36, 0.62) 48%, rgba(99, 37, 45, 0.25) 100%);
+}
+@media (max-width: 767.98px) {
+  .phx-hero__scrim,
+  [dir="ltr"] .phx-hero__scrim {
+    background: linear-gradient(
+      to top,
+      rgba(27, 23, 22, 0.94) 0%,
+      rgba(27, 23, 22, 0.82) 62%,
+      rgba(79, 29, 36, 0.45) 100%
+    );
+  }
+}
+.phx-hero__inner {
+  width: 100%;
+  padding-top: 7rem;
+}
+.phx-hero__title {
+  max-width: 16ch;
+  color: var(--phx-parchment);
+}
+.phx-hero__line {
+  display: block;
+  overflow: clip;
+  padding-block: 0.04em 0.12em;
+}
+.phx-hero__line > span {
+  display: inline-block;
+}
+.phx-hero__line + .phx-hero__line > span {
+  color: var(--phx-gold);
+}
+.phx-hero__lead {
+  margin-top: 1.75rem;
+  color: rgba(243, 237, 226, 0.9);
+}
+.phx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 2.5rem;
+}
+
+/* The one authored motion: the headline rises out of the rubble, line by line. */
+@media (prefers-reduced-motion: no-preference) {
+  .phx-hero__line > span {
+    animation: phx-rise 1.1s var(--phx-ease-out) both;
+  }
+  .phx-hero__line + .phx-hero__line > span {
+    animation-delay: 0.14s;
+  }
+  .phx-hero__lead,
+  .phx-hero__actions {
+    animation: phx-settle 0.9s var(--phx-ease-out) 0.35s both;
+  }
+  .phx-hero__photo img {
+    animation: phx-breathe 2.4s var(--phx-ease-out) both;
+  }
+}
+@keyframes phx-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes phx-settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes phx-breathe {
+  from {
+    transform: scale(1.06);
+    filter: saturate(0.6) brightness(0.8);
+  }
+}
+
+/* Live ledger along the hero's lower edge. */
+.phx-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin: clamp(3rem, 7vw, 5rem) 0 0;
+  padding: 1.25rem 0 clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid rgba(232, 212, 184, 0.28);
+  list-style: none;
+  font-size: 0.875rem;
+  color: rgba(243, 237, 226, 0.78);
+}
+.phx-ledger li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.phx-ledger strong {
+  font-family: var(--font-active-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--phx-parchment);
+  font-variant-numeric: tabular-nums;
+}
+.phx-ledger__note {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  color: rgba(243, 237, 226, 0.6);
+}
+
+/* ------------------------------------------------------- rescue journey */
+.phx-journey {
+  display: grid;
+  gap: 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.phx-journey__step {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.phx-journey__step .phx-photo {
+  aspect-ratio: 4 / 5;
+}
+.phx-journey__mark {
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  line-height: 1.2;
+  margin: 0;
+}
+.phx-journey__mark--peak {
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 1;
+  color: var(--copper);
+}
+.dark .phx-journey__mark--peak,
+.dark .phx-agenda__day {
+  color: var(--phx-gold);
+}
+.phx-journey__mark--peak small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  color: var(--foreground);
+}
+.phx-journey__step p {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.75;
+  font-size: 0.975rem;
+}
+/* Small screens: photo beside the text so the four stations stay one short read. */
+@media (max-width: 899.98px) {
+  .phx-journey {
+    gap: 2rem;
+  }
+  .phx-journey__step {
+    grid-template-columns: 7.5rem 1fr;
+    column-gap: 1.25rem;
+    row-gap: 0.5rem;
+  }
+  .phx-journey__step .phx-photo {
+    grid-row: span 2;
+  }
+  .phx-journey__step .phx-photo::after {
+    inset: 0.375rem;
+  }
+}
+@media (min-width: 900px) {
+  .phx-journey {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  /* Each station sits higher than the last: from the rubble up to the shelves. */
+  .phx-journey__step:nth-child(1) {
+    padding-top: 9rem;
+  }
+  .phx-journey__step:nth-child(2) {
+    padding-top: 6rem;
+  }
+  .phx-journey__step:nth-child(3) {
+    padding-top: 3rem;
+  }
+}
+
+/* ---------------------------------------------------------- spine shelf */
+/* Categories as volumes standing side by side on a shelf; titles read horizontally. */
+.phx-shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.375rem;
+  padding-top: 1rem;
+  border-bottom: 0.75rem solid var(--phx-charcoal);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: thin;
+}
+.dark .phx-shelf {
+  border-bottom-color: #3b302e;
+}
+.phx-spine {
+  --spine-bg: var(--phx-burgundy);
+  --spine-ink: var(--phx-parchment);
+  --spine-band: var(--phx-gold);
+  position: relative;
+  flex: 1 0 9.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 16rem;
+  padding: 2.25rem 1.1rem 1.5rem;
+  background: var(--spine-bg);
+  color: var(--spine-ink);
+  text-decoration: none;
+  scroll-snap-align: start;
+  box-shadow: inset -6px 0 10px rgba(0, 0, 0, 0.18), inset 2px 0 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.45s var(--phx-ease-out), box-shadow 0.45s var(--phx-ease-out);
+}
+/* Bookcloth bands near head and tail. */
+.phx-spine::before,
+.phx-spine::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 0.5rem;
+  border-block: 1px solid var(--spine-band);
+  opacity: 0.7;
+}
+.phx-spine::before {
+  top: 0.9rem;
+}
+.phx-spine::after {
+  bottom: 0.6rem;
+}
+.phx-spine:nth-child(4n + 2) {
+  --spine-bg: var(--phx-parchment);
+  --spine-ink: var(--phx-burgundy);
+  --spine-band: var(--phx-burgundy);
+  min-height: 18.5rem;
+}
+:root:not(.dark) .phx-spine:nth-child(4n + 2) {
+  --spine-bg: #e6dccb;
+  outline: 1px solid rgba(37, 33, 31, 0.28);
+  outline-offset: -1px;
+}
+.phx-spine:nth-child(4n + 3) {
+  --spine-bg: var(--phx-emerald);
+  min-height: 15rem;
+  flex-basis: 8.5rem;
+}
+.phx-spine:nth-child(4n + 4) {
+  --spine-bg: var(--phx-charcoal);
+  min-height: 17.5rem;
+  flex-basis: 10.5rem;
+}
+.dark .phx-spine:nth-child(4n + 4) {
+  --spine-bg: #3a2f2d;
+}
+.phx-spine:nth-child(4n + 5) {
+  min-height: 19.5rem;
+}
+.phx-spine:hover,
+.phx-spine:focus-visible {
+  transform: translateY(-0.875rem);
+  box-shadow: inset -6px 0 10px rgba(0, 0, 0, 0.18), 0 18px 28px -14px rgba(27, 23, 22, 0.55);
+}
+.phx-spine__title {
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.phx-spine__count {
+  font-size: 0.8125rem;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------- book covers */
+.phx-book {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.phx-book__cover {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 1.1rem;
+}
+.phx-book__cover img {
+  transition: transform 0.7s var(--phx-ease-out);
+}
+.phx-book:hover .phx-book__cover img,
+.phx-book:focus-visible .phx-book__cover img {
+  transform: scale(1.04);
+}
+.phx-book__demo {
+  position: absolute;
+  top: 1.1rem;
+  inset-inline-end: 1.1rem;
+  z-index: 1;
+}
+.phx-book__category {
+  align-self: flex-start;
+  margin-top: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--copper);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.dark .phx-book__category,
+.phx-field-night .phx-book__category {
+  border-bottom-color: var(--phx-gold);
+}
+.phx-book__title {
+  margin: 0;
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  text-wrap: balance;
+  transition: color 0.2s ease;
+}
+.phx-book:hover .phx-book__title {
+  color: var(--copper);
+}
+.phx-field-night .phx-book:hover .phx-book__title {
+  color: var(--phx-gold);
+}
+.phx-book__author,
+.phx-book__desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.phx-field-night .phx-book__author,
+.phx-field-night .phx-book__category {
+  color: rgba(243, 237, 226, 0.75);
+}
+.phx-book__status {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.phx-field-night .text-status-available {
+  color: #3fb47f;
+}
+.phx-field-night .text-status-rare {
+  color: #f26673;
+}
+.phx-field-night .text-status-reserved {
+  color: #eab364;
+}
+.phx-books {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(13.5rem, 72%);
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: inline mandatory;
+  overscroll-behavior-inline: contain;
+  padding-bottom: 0.75rem;
+}
+.phx-books > * {
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .phx-books {
+    grid-auto-columns: minmax(13.5rem, 40%);
+  }
+}
+@media (min-width: 1024px) {
+  .phx-books {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    overflow: visible;
+  }
+}
+
+/* ------------------------------------------------------ drenched fields */
+.phx-field-burgundy {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(232, 212, 184, 0.08), transparent 55%),
+    var(--phx-burgundy);
+  color: var(--phx-parchment);
+}
+.phx-field-night {
+  background: var(--phx-night);
+  color: var(--phx-parchment);
+}
+.phx-field-burgundy .phx-muted,
+.phx-field-night .phx-muted {
+  color: rgba(243, 237, 226, 0.8);
+}
+.phx-field-burgundy .phx-link,
+.phx-field-night .phx-link {
+  color: var(--phx-parchment);
+}
+.phx-field-burgundy .phx-link:hover,
+.phx-field-night .phx-link:hover {
+  color: var(--phx-gold);
+}
+
+/* Rescued exhibition: one tall photograph, one overlapping. */
+.phx-exhibit {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+.phx-exhibit__media {
+  position: relative;
+  padding-bottom: 4rem;
+  padding-inline-end: 22%;
+}
+.phx-exhibit__media .phx-photo:first-child {
+  aspect-ratio: 4 / 5;
+}
+.phx-exhibit__media .phx-photo:last-child {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.6);
+  outline: 0.5rem solid var(--phx-burgundy);
+}
+@media (min-width: 1024px) {
+  .phx-exhibit {
+    grid-template-columns: 5fr 6fr;
+  }
+}
+
+/* --------------------------------------------------------------- agenda */
+.phx-agenda {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--foreground);
+}
+.phx-agenda__row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.3s ease, padding 0.4s var(--phx-ease-out);
+}
+.phx-agenda__row:hover,
+.phx-agenda__row:focus-visible {
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+  padding-inline: 1rem;
+}
+.phx-agenda__date {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  line-height: 1;
+}
+.phx-agenda__day {
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  font-size: 3.25rem;
+  color: var(--copper);
+  font-variant-numeric: tabular-nums;
+}
+.phx-agenda__month {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.phx-agenda__title {
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+  margin: 0;
+}
+.phx-agenda__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.phx-agenda__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.phx-agenda__meta svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.phx-agenda__seats {
+  grid-column: 2;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--status-available);
+}
+.phx-agenda__seats[data-open="false"] {
+  color: var(--muted-foreground);
+}
+.phx-agenda__go {
+  display: none;
+}
+@media (min-width: 768px) {
+  .phx-agenda__row {
+    grid-template-columns: 6.5rem 1fr auto auto;
+  }
+  .phx-agenda__seats {
+    grid-column: auto;
+  }
+  .phx-agenda__go {
+    display: inline-flex;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--copper);
+    transition: transform 0.4s var(--phx-ease-out);
+  }
+  .phx-agenda__row:hover .phx-agenda__go {
+    transform: translateX(0.35rem);
+  }
+  [dir="rtl"] .phx-agenda__row:hover .phx-agenda__go {
+    transform: translateX(-0.35rem);
+  }
+}
+
+/* ---------------------------------------------------------------- appeal */
+.phx-appeal {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.phx-appeal .phx-photo {
+  aspect-ratio: 4 / 5;
+}
+@media (min-width: 1024px) {
+  .phx-appeal {
+    grid-template-columns: 7fr 4fr;
+  }
+}
+.phx-appeal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 2.5rem;
+}
+.phx-appeal__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 2.5rem 0 0;
+  padding: 1.25rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(232, 212, 184, 0.3);
+  font-size: 0.9375rem;
+  color: rgba(243, 237, 226, 0.85);
+}
+
+/* Press and partners: a typographic line, no boxes. */
+.phx-credits {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+.phx-credits__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-en-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  color: var(--foreground);
+}
+.phx-partners {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .phx-partners {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.phx-partners li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.phx-partners h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.phx-partners p {
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+/* -------------------------------------------------------- page masthead */
+.phx-masthead {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3rem, 6vw, 5rem);
+}
+.phx-masthead--burgundy {
+  background:
+    radial-gradient(90% 120% at 0% 100%, rgba(27, 23, 22, 0.55), transparent 60%),
+    var(--phx-burgundy);
+  color: var(--phx-parchment);
+}
+.phx-masthead--night {
+  background: var(--phx-night);
+  color: var(--phx-parchment);
+}
+.phx-masthead--plain {
+  border-bottom: 1px solid var(--border);
+}
+.phx-masthead__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: end;
+}
+@media (min-width: 1024px) {
+  .phx-masthead__grid[data-has-aside="true"] {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+.phx-masthead__lead {
+  margin-top: 1.5rem;
+}
+.phx-masthead--burgundy .phx-masthead__lead,
+.phx-masthead--night .phx-masthead__lead {
+  color: rgba(243, 237, 226, 0.86);
+}
+.phx-masthead--plain .phx-masthead__lead {
+  color: var(--muted-foreground);
+}
+.phx-masthead__aside {
+  min-width: 0;
+}
+.phx-masthead__photos {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 0.75rem;
+  align-items: end;
+}
+.phx-masthead__photos .phx-photo:first-child {
+  aspect-ratio: 4 / 5;
+}
+.phx-masthead__photos .phx-photo:last-child {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 2.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phx-masthead .phx-display {
+    animation: phx-settle 0.8s var(--phx-ease-out) both;
+  }
+}
+
+/* --------------------------------------------------------- footer close */
+.phx-footer-close {
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  line-height: 1.2;
+  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(232, 212, 184, 0.25);
+  text-wrap: balance;
+  color: var(--phx-parchment);
+}
+.phx-footer-close span {
+  color: var(--phx-gold);
+}

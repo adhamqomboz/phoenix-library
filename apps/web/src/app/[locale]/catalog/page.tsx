@@ -7,11 +7,10 @@ import { BookCard } from "@/components/books/BookCard";
 import { CatalogFilters } from "@/components/books/CatalogFilters";
 import { DemoBanner } from "@/components/ui/DemoNotice";
 import { Button } from "@/components/ui/button";
-import { Photo } from "@/components/ui/Photo";
+import { PageMasthead } from "@/components/layout/PageMasthead";
 import { Link } from "@/i18n/navigation";
 import { apiGetOrNull } from "@/lib/api-server";
 import { pick } from "@/lib/localized";
-import { phoenixMedia } from "@/lib/phoenix-media";
 
 export const dynamic = "force-dynamic";
 
@@ -67,90 +66,65 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="d-grid align-items-center gap-6 overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-12">
-        <div className="p-7 sm:p-9 lg:col-span-7">
-          <p className="text-xs fw-semibold tracking-widest text-primary uppercase">
-            {l("الإعارة المجانية", "Free Community Lending")}
-          </p>
-          <h1 className="font-editorial mt-2 text-4xl fw-bold sm:text-5xl">
-            {l("فهرس مكتبة العنقاء", "Phoenix Library Catalog")}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {l(
-              "ابحث بالعنوان أو اسم المؤلف أو الرقم الدولي (ISBN)، وتحقق من النسخ المادية المتاحة على رفوفنا واحجز نسختك للإعارة المجانية.",
-              "Search by title, author, or ISBN, inspect physical copy availability on our shelves, and reserve books for free lending.",
-            )}
-          </p>
-        </div>
-        <div className="d-grid h-56 grid-cols-2 gap-1 lg:col-span-5 lg:h-64">
-          <Photo
-            src={phoenixMedia.shelvesDesk.url}
-            alt={l(phoenixMedia.shelvesDesk.altAr, phoenixMedia.shelvesDesk.altEn)}
-            className="h-100 w-100 object-cover"
-            sizes="(min-width: 1024px) 22vw, 50vw"
-            loading="eager"
-          />
-          <Photo
-            src={phoenixMedia.bookShelves.url}
-            alt={l(phoenixMedia.bookShelves.altAr, phoenixMedia.bookShelves.altEn)}
-            className="h-100 w-100 object-cover"
-            sizes="(min-width: 1024px) 22vw, 50vw"
-            loading="eager"
-          />
-        </div>
-      </div>
-
-      {hasDemo && (
-        <div className="mt-5">
-          <DemoBanner
-            message={l(
-              "الكتب الموسومة بـ «بيانات تجريبية» هي أمثلة مبدئية لعرض آلية الفهرس والنسخ والحجز لحين استيراد جرد المكتبة الرسمي.",
-              "Entries labeled 'Demo' are sample records demonstrating multi-copy lending until the library uploads its official inventory.",
-            )}
-          />
-        </div>
-      )}
-
-      <CatalogFilters
-        categories={categories ?? []}
-        initial={{ q, category, language, rare, rescued, sort }}
+    <div>
+      <PageMasthead
+        locale={locale}
+        tone="plain"
+        title={l("فهرس مكتبة العنقاء", "Phoenix Library Catalog")}
+        lead={l(
+          "ابحث بالعنوان أو اسم المؤلف أو الرقم الدولي (ISBN)، وتحقق من النسخ المادية المتاحة على رفوفنا واحجز نسختك للإعارة المجانية.",
+          "Search by title, author, or ISBN, inspect physical copy availability on our shelves, and reserve books for free lending.",
+        )}
       />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        {hasDemo && (
+          <div className="mt-5">
+            <DemoBanner
+              message={l(
+                "الكتب الموسومة بـ «بيانات تجريبية» هي أمثلة مبدئية لعرض آلية الفهرس والنسخ والحجز لحين استيراد جرد المكتبة الرسمي.",
+                "Entries labeled 'Demo' are sample records demonstrating multi-copy lending until the library uploads its official inventory.",
+              )}
+            />
+          </div>
+        )}
 
-      <div className="mt-4 d-flex align-items-center justify-content-between text-sm text-muted-foreground">
-        <span>{l(`عدد النتائج: ${total}`, `Showing ${total} books`)}</span>
+        <CatalogFilters categories={categories ?? []} initial={{ q, category, language, rare, rescued, sort }} />
+
+        <div className="mt-4 d-flex align-items-center justify-content-between text-sm text-muted-foreground">
+          <span>{l(`عدد النتائج: ${total}`, `Showing ${total} books`)}</span>
+        </div>
+
+        {books.length === 0 ? (
+          <div className="mt-10 rounded-lg border border-border bg-card p-12 text-center">
+            <BookOpen className="mx-auto h-8 w-8 text-muted-foreground" />
+            <p className="mt-3 fw-medium">{l("لا توجد كتب مطابقة لبحثك.", "No books matched your filters.")}</p>
+          </div>
+        ) : (
+          <div className="mt-6 d-grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {books.map((book, idx) => (
+              <BookCard key={book.id} book={book} index={idx} />
+            ))}
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div className="mt-10 d-flex align-items-center justify-content-center gap-3">
+            {page > 1 && (
+              <Button asChild variant="outline" size="sm">
+                <Link href={pageHref(page - 1)}>{l("السابق", "Previous")}</Link>
+              </Button>
+            )}
+            <span className="text-sm text-muted-foreground">
+              {l(`صفحة ${page} من ${totalPages}`, `Page ${page} of ${totalPages}`)}
+            </span>
+            {page < totalPages && (
+              <Button asChild variant="outline" size="sm">
+                <Link href={pageHref(page + 1)}>{l("التالي", "Next")}</Link>
+              </Button>
+            )}
+          </div>
+        )}
       </div>
-
-      {books.length === 0 ? (
-        <div className="mt-10 rounded-lg border border-border bg-card p-12 text-center">
-          <BookOpen className="mx-auto h-8 w-8 text-muted-foreground" />
-          <p className="mt-3 fw-medium">{l("لا توجد كتب مطابقة لبحثك.", "No books matched your filters.")}</p>
-        </div>
-      ) : (
-        <div className="mt-6 d-grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {books.map((book, idx) => (
-            <BookCard key={book.id} book={book} index={idx} />
-          ))}
-        </div>
-      )}
-
-      {totalPages > 1 && (
-        <div className="mt-10 d-flex align-items-center justify-content-center gap-3">
-          {page > 1 && (
-            <Button asChild variant="outline" size="sm">
-              <Link href={pageHref(page - 1)}>{l("السابق", "Previous")}</Link>
-            </Button>
-          )}
-          <span className="text-sm text-muted-foreground">
-            {l(`صفحة ${page} من ${totalPages}`, `Page ${page} of ${totalPages}`)}
-          </span>
-          {page < totalPages && (
-            <Button asChild variant="outline" size="sm">
-              <Link href={pageHref(page + 1)}>{l("التالي", "Next")}</Link>
-            </Button>
-          )}
-        </div>
-      )}
     </div>
   );
 }

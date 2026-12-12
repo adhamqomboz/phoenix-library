@@ -5,4 +5,5 @@
 @import "./bootstrap-custom.css" layer(bootstrap);
 @import "./legacy-design.css";
 @import "./phoenix-overrides.css";
+@import "./phoenix-bold.css";
 @import "./fonts.css";

@@ -16,45 +16,34 @@ export function BookCard({ book, index, description }: { book: BookListItem; ind
   const photo = getCatalogPhoto(index);
 
   return (
-    <Link
-      href={`/catalog/${book.slug}`}
-      className="group d-flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-primary hover:shadow-md"
-    >
-      <div className="relative h-44 overflow-hidden bg-secondary">
+    <Link href={`/catalog/${book.slug}`} className="phx-book">
+      <figure className="phx-photo phx-book__cover">
         <Photo
           src={book.coverUrl || photo.url}
           alt={l(book.titleAr, book.titleEn)}
-          className="h-100 w-100 object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 70vw"
         />
-        <div className="absolute inset-x-3 top-3 d-flex align-items-center justify-content-between gap-2">
-          <span className="phx-badge phx-badge-primary">
-            {book.category ? l(book.category.nameAr, book.category.nameEn) : tCommon("general")}
+        {book.isDemo && (
+          <span className="phx-book__demo">
+            <DemoBadge />
           </span>
-          {book.isDemo && <DemoBadge />}
-        </div>
-      </div>
-      <div className="d-flex flex-1 flex-col justify-content-between p-5">
-        <div>
-          <h3 className="font-editorial text-xl fw-bold leading-snug group-hover:text-primary">
-            {l(book.titleAr, book.titleEn)}
-          </h3>
-          <p className="mt-1 text-sm text-muted-foreground">{l(book.authorNameAr, book.authorNameEn)}</p>
-          {description && (
-            <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{description}</p>
-          )}
-        </div>
-        <div className="mt-5 d-flex align-items-center justify-content-between border-t border-border pt-3 text-xs fw-medium tabular-nums">
-          {book.isRare ? (
-            <span className="text-status-rare">{t("referenceOnly")}</span>
-          ) : book.availableCopies > 0 ? (
-            <span className="text-status-available">{t("available", { count: book.availableCopies })}</span>
-          ) : (
-            <span className="text-status-reserved">{t("unavailable")}</span>
-          )}
-          <span className="text-primary">{tCommon("details")}</span>
-        </div>
-      </div>
+        )}
+      </figure>
+      <h3 className="phx-book__title">{l(book.titleAr, book.titleEn)}</h3>
+      <p className="phx-book__author">{l(book.authorNameAr, book.authorNameEn)}</p>
+      <span className="phx-book__category">
+        {book.category ? l(book.category.nameAr, book.category.nameEn) : tCommon("general")}
+      </span>
+      {description && <p className="phx-book__desc">{description}</p>}
+      <span className="phx-book__status">
+        {book.isRare ? (
+          <span className="text-status-rare">{t("referenceOnly")}</span>
+        ) : book.availableCopies > 0 ? (
+          <span className="text-status-available">{t("available", { count: book.availableCopies })}</span>
+        ) : (
+          <span className="text-status-reserved">{t("unavailable")}</span>
+        )}
+      </span>
     </Link>
   );
 }
