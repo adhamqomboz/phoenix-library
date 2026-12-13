@@ -35,7 +35,21 @@ export function ImageUploadField({ label, folder, url, publicId, onChange }: Ima
       });
       const json = await res.json().catch(() => null);
       if (!res.ok) {
-        throw new Error(json?.error?.message ?? "Upload failed");
+        const code: string | undefined = json?.error?.code;
+        const known: Record<string, string> = {
+          CLOUDINARY_AUTH_FAILED: l(
+            "خدمة تخزين الصور رفضت بيانات الاعتماد. راجع إعدادات Cloudinary على الخادم.",
+            "Image storage rejected the server's credentials. Check the Cloudinary settings.",
+          ),
+          CLOUDINARY_FORBIDDEN: l(
+            "مفتاح Cloudinary لا يملك صلاحية رفع الصور. عدّل صلاحيات المفتاح في لوحة Cloudinary.",
+            "The Cloudinary API key is not allowed to upload images. Update its permissions in Cloudinary.",
+          ),
+          CLOUDINARY_NOT_CONFIGURED: l("رفع الصور غير مُفعّل على الخادم.", "Image uploads are not configured on the server."),
+          UPLOAD_REJECTED: l("تعذّرت معالجة الصورة، جرّب ملفًا آخر.", "The image could not be processed; try another file."),
+          PAYLOAD_TOO_LARGE: l("حجم الصورة يتجاوز 5 ميغابايت.", "The image exceeds the 5 MB limit."),
+        };
+        throw new Error((code && known[code]) || json?.error?.message || l("تعذّر رفع الصورة", "Upload failed"));
       }
       const uploaded = json as UploadResult;
       onChange({ url: uploaded.url, publicId: uploaded.publicId });

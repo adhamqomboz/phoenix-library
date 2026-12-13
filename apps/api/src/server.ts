@@ -2,6 +2,7 @@ import { createApp } from "./app";
 import { env } from "./config/env";
 import { pool } from "./db";
 import { startScheduler } from "./jobs/scheduler";
+import { verifyCloudinaryCredentials } from "./lib/cloudinary";
 import { logger } from "./lib/logger";
 
 const app = createApp();
@@ -9,6 +10,7 @@ const schedulerTask = startScheduler();
 
 const server = app.listen(env.PORT, () => {
   logger.info(`API listening on http://localhost:${env.PORT}`);
+  void verifyCloudinaryCredentials();
 });
 
 function shutdown(signal: string) {
