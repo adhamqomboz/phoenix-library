@@ -13,11 +13,12 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Photo } from "@/components/ui/Photo";
 import { Link } from "@/i18n/navigation";
 import { api, ApiError } from "@/lib/api-client";
-import { phoenixMedia } from "@/lib/phoenix-media";
+import { usePhotos } from "@/lib/use-photos";
 import { useLocalized } from "@/lib/use-localized";
 
 export default function RegisterPage() {
   const { locale, l } = useLocalized();
+  const { shelvesDesk } = usePhotos();
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -73,8 +74,8 @@ export default function RegisterPage() {
       <div className="d-grid overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:grid-cols-12">
         <div className="relative hidden min-h-[420px] lg:col-span-5 lg:block">
           <Photo
-            src={phoenixMedia.shelvesDesk.url}
-            alt={l(phoenixMedia.shelvesDesk.altAr, phoenixMedia.shelvesDesk.altEn)}
+            src={shelvesDesk.url}
+            alt={shelvesDesk.alt}
             className="h-100 w-100 object-cover"
             sizes="400px"
             loading="eager"

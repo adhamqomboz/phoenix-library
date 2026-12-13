@@ -21,7 +21,8 @@ import { Link } from "@/i18n/navigation";
 import { apiGetOrNull } from "@/lib/api-server";
 import { isEventRegistrationOpen } from "@/lib/library-rules";
 import { formatDate, pick } from "@/lib/localized";
-import { phoenixMedia, type PhoenixPhoto } from "@/lib/phoenix-media";
+import type { PhoenixPhoto } from "@/lib/phoenix-media";
+import { getPhotos } from "@/lib/photos-server";
 
 export const dynamic = "force-dynamic";
 
@@ -67,48 +68,24 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const donationUrl = settings?.official_donation_url?.url;
   const instagramUrl = settings?.instagram_url?.url;
 
-  const photoAlt = (p: PhoenixPhoto) => l(p.altAr, p.altEn);
+  const photos = await getPhotos(locale);
 
   // The founding story, station by station: every fact here comes from the library's own account.
   const journey: { photo: PhoenixPhoto; mark: ReactNode; body: string; peak?: boolean }[] = [
+    { photo: photos.rescueHall, mark: t("journey.rubble.mark"), body: t("journey.rubble.body") },
     {
-      photo: phoenixMedia.rescueHall,
-      mark: l("تحت الركام", "Under the rubble"),
-      body: l(
-        "انتشل عمر حمد وإبراهيم المصري مئات الكتب من مكتبات الهلال الأحمر وإدوارد سعيد في بيت لاهيا والجامعة الإسلامية.",
-        "Omar Hamad and Ibrahim Al-Masri pulled hundreds of books from the Red Crescent, Edward Said (Beit Lahia) and Islamic University libraries.",
-      ),
-    },
-    {
-      photo: phoenixMedia.displacementCart,
+      photo: photos.displacementCart,
       peak: true,
       mark: (
         <>
-          {num(13)}
-          <small>{l("نزوحاً", "displacements")}</small>
+          {t("journey.displacements.count")}
+          <small>{t("journey.displacements.unit")}</small>
         </>
       ),
-      body: l(
-        "حملا الكتب على عربات بسيطة وحفظاها داخل الخيام في كل نزوح.",
-        "They carried the books on simple carts and kept them safe in tents through every move.",
-      ),
+      body: t("journey.displacements.body"),
     },
-    {
-      photo: phoenixMedia.candlelightBooks,
-      mark: l("على ضوء الشموع", "By candlelight"),
-      body: l(
-        "فُرزت الكتب الناجية ورُتّبت على ضوء الشموع، كتاباً بعد كتاب.",
-        "The surviving books were sorted and ordered by candlelight, one volume at a time.",
-      ),
-    },
-    {
-      photo: phoenixMedia.childrenHall,
-      mark: l("رفوف حيّة", "Living shelves"),
-      body: l(
-        "واليوم تفتح مكتبة العنقاء أبوابها مجاناً لكل طفل وقارئ وباحث في غزة.",
-        "Today Phoenix Library opens its doors free to every child, reader and researcher in Gaza.",
-      ),
-    },
+    { photo: photos.candlelightBooks, mark: t("journey.candlelight.mark"), body: t("journey.candlelight.body") },
+    { photo: photos.childrenHall, mark: t("journey.shelves.mark"), body: t("journey.shelves.body") },
   ];
 
   const ledger = [
@@ -124,8 +101,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="phx-hero">
         <div className="phx-hero__photo">
           <Photo
-            src={phoenixMedia.childrenHall.url}
-            alt={photoAlt(phoenixMedia.childrenHall)}
+            src={photos.childrenHall.url}
+            alt={photos.childrenHall.alt}
             sizes="100vw"
             loading="eager"
             fetchPriority="high"
@@ -153,7 +130,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </Button>
           </div>
 
-          <ul className="phx-ledger" aria-label={l("أرقام الفهرس الحية", "Live catalog figures")}>
+          <ul className="phx-ledger" aria-label={t("ledgerAria")}>
             {ledger.map((item) => (
               <li key={item.label}>
                 <strong>{num(item.value)}</strong>
@@ -180,9 +157,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
           <ol className="phx-journey">
             {journey.map((step) => (
-              <li key={step.photo.url} className="phx-journey__step">
+              <li key={step.photo.key} className="phx-journey__step">
                 <figure className="phx-photo">
-                  <Photo src={step.photo.url} alt={photoAlt(step.photo)} sizes="(min-width: 900px) 24vw, 100vw" />
+                  <Photo src={step.photo.url} alt={step.photo.alt} sizes="(min-width: 900px) 24vw, 100vw" />
                 </figure>
                 <h3 className={`phx-journey__mark${step.peak ? " phx-journey__mark--peak" : ""}`}>{step.mark}</h3>
                 <p>{step.body}</p>
@@ -198,28 +175,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="phx-wrap">
             <div className="phx-head">
               <div>
-                <h2 className="phx-h2">{l("اختر رفّك", "Pick a Shelf")}</h2>
-                <p className="phx-body phx-muted">
-                  {l(
-                    "كل الكتب تُعار مجاناً. اختر مجالاً وتصفّح ما هو متاح للإعارة الآن.",
-                    "Every book is lent free. Pick a subject and browse what is available to borrow now.",
-                  )}
-                </p>
+                <h2 className="phx-h2">{t("shelf.title")}</h2>
+                <p className="phx-body phx-muted">{t("shelf.body")}</p>
               </div>
               <Link href="/catalog" className="phx-link">
                 <span>{t("featured.all")}</span>
                 <Arrow aria-hidden="true" />
               </Link>
             </div>
-            <nav className="phx-shelf" aria-label={l("تصنيفات الفهرس", "Catalog categories")}>
+            <nav className="phx-shelf" aria-label={t("shelf.aria")}>
               {categories.map((cat) => (
                 <Link key={cat.id} href={`/catalog?category=${encodeURIComponent(cat.slug)}`} className="phx-spine">
                   <span className="phx-spine__title">{l(cat.nameAr, cat.nameEn)}</span>
                   <span className="phx-spine__count">
-                    {l(
-                      `عدد العناوين: ${num(cat.bookCount)}`,
-                      `${num(cat.bookCount)} ${cat.bookCount === 1 ? "title" : "titles"}`,
-                    )}
+                    {t("shelf.count", { count: num(cat.bookCount), n: cat.bookCount })}
                   </span>
                 </Link>
               ))}
@@ -243,9 +212,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
 
           {featuredBooks.length === 0 ? (
-            <p className="phx-muted">
-              {l("لا توجد كتب مختارة حالياً في الفهرس.", "No featured titles in the catalog yet.")}
-            </p>
+            <p className="phx-muted">{t("featuredEmpty")}</p>
           ) : (
             <div className="phx-books">
               {featuredBooks.map((book, idx) => (
@@ -276,16 +243,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="phx-exhibit__media">
             <figure className="phx-photo">
               <Photo
-                src={phoenixMedia.rubbleBooks.url}
-                alt={photoAlt(phoenixMedia.rubbleBooks)}
+                src={photos.rubbleBooks.url}
+                alt={photos.rubbleBooks.alt}
                 sizes="(min-width: 1024px) 40vw, 80vw"
               />
-              <figcaption>{l(phoenixMedia.rubbleBooks.captionAr, phoenixMedia.rubbleBooks.captionEn)}</figcaption>
+              <figcaption>{photos.rubbleBooks.caption}</figcaption>
             </figure>
             <figure className="phx-photo">
               <Photo
-                src={phoenixMedia.tentBooks.url}
-                alt={photoAlt(phoenixMedia.tentBooks)}
+                src={photos.tentBooks.url}
+                alt={photos.tentBooks.alt}
                 sizes="(min-width: 1024px) 22vw, 45vw"
               />
             </figure>
@@ -376,17 +343,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <Link href="/support">{t("appeal.booksVolunteer")}</Link>
               </Button>
             </div>
-            <ul className="phx-appeal__facts" aria-label={l("ما يغطيه دعمك", "What your support covers")}>
-              <li>{l("الإيجار", "Rent")}</li>
-              <li>{l("الكهرباء", "Electricity")}</li>
-              <li>{l("الإنترنت", "Internet")}</li>
-              <li>{l("منح فريق من خمسة أشخاص", "Stipends for a team of five")}</li>
+            <ul className="phx-appeal__facts" aria-label={t("appealFacts.aria")}>
+              {(["rent", "electricity", "internet", "stipends"] as const)
+                .map((k) => t(`appealFacts.${k}`))
+                .filter(Boolean)
+                .map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
             </ul>
           </div>
           <figure className="phx-photo">
             <Photo
-              src={phoenixMedia.youngReaders.url}
-              alt={photoAlt(phoenixMedia.youngReaders)}
+              src={photos.youngReaders.url}
+              alt={photos.youngReaders.alt}
               sizes="(min-width: 1024px) 32vw, 100vw"
             />
           </figure>
@@ -401,16 +370,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {t("media.body")}
           </p>
           <ul className="phx-credits__names">
-            <li>L&apos;Orient Today</li>
-            <li>Days of Palestine</li>
-            <li>Shareable</li>
+            {(["first", "second", "third"] as const)
+              .map((k) => t(`outlets.${k}`))
+              .filter(Boolean)
+              .map((name) => (
+                <li key={name}>{name}</li>
+              ))}
           </ul>
         </div>
 
         {partners && partners.length > 0 && (
           <div>
             <div className="d-flex flex-wrap align-items-center gap-3">
-              <h2 className="phx-h3">{l("شركاء وداعمو مكتبة العنقاء", "Partners & Cultural Allies")}</h2>
+              <h2 className="phx-h3">{t("partnersTitle")}</h2>
               {partners.some((p) => p.isDemo) && <DemoBadge />}
             </div>
             <ul className="phx-partners">

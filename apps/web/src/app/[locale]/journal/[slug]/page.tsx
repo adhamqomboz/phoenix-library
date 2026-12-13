@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { apiGet } from "@/lib/api-server";
 import { formatDate, pick } from "@/lib/localized";
 import { getJournalPhoto } from "@/lib/phoenix-media";
+import { getPhotos } from "@/lib/photos-server";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +30,7 @@ export default async function JournalArticlePage({ params }: PageProps<"/[locale
   const l = (ar: string, en: string) => pick(locale, ar, en);
 
   const article = await apiGet<Article>(`/articles/${encodeURIComponent(slug)}`);
-  const imageUrl = article.imageUrl || getJournalPhoto(0).url;
+  const imageUrl = article.imageUrl || getJournalPhoto(await getPhotos(locale), 0).url;
 
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">

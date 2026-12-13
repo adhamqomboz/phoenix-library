@@ -21,7 +21,8 @@ const DEFAULTS: SiteSettings = {
 
 export async function getAllSettings(executor: typeof db | Tx = db): Promise<SiteSettings> {
   const rows = await executor.select({ key: siteSettings.key, value: siteSettings.value }).from(siteSettings);
-  const map = Object.fromEntries(rows.map((r) => [r.key, r.value])) as Partial<SiteSettings>;
+  // Only the known settings: other rows (such as site_content) have their own endpoints.
+  const map = Object.fromEntries(rows.filter((r) => r.key in DEFAULTS).map((r) => [r.key, r.value])) as Partial<SiteSettings>;
   return {
     ...DEFAULTS,
     ...map,

@@ -7,6 +7,7 @@ export * from "./api";
 export * from "./catalog";
 export * from "./reader";
 export * from "./admin";
+export * from "./site-content";
 export * from "./schemas/common";
 export * from "./schemas/forms";
 export * from "./schemas/auth";

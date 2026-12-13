@@ -10,6 +10,7 @@ import {
   History,
   Inbox,
   LayoutDashboard,
+  PenLine,
   RefreshCw,
   Settings,
   Sparkles,
@@ -26,6 +27,7 @@ import { AdminLoansPanel, AdminReservationsPanel } from "@/components/admin/Admi
 import { AdminArticlesPanel, AdminEventsPanel, AdminPartnersPanel } from "@/components/admin/AdminCommunity";
 import { AdminInboxPanel } from "@/components/admin/AdminInbox";
 import { AdminOverview } from "@/components/admin/AdminOverview";
+import { AdminSiteContentPanel } from "@/components/admin/AdminSiteContent";
 import { AdminAuditLogsPanel, AdminSettingsPanel, AdminUsersPanel } from "@/components/admin/AdminSystem";
 import { roleLabel } from "@/components/admin/labels";
 import { useLocalized } from "@/lib/use-localized";
@@ -48,6 +50,7 @@ export function AdminShell({ me }: { me: MeResponse }) {
     { id: "inbox", labelAr: "التبرعات والتطوع والرسائل", labelEn: "Inquiries & Inbox", icon: Inbox },
     ...(isAdmin
       ? [
+          { id: "content", labelAr: "محتوى الموقع", labelEn: "Site Content", icon: PenLine },
           { id: "users", labelAr: "المستخدمون والأدوار", labelEn: "Users & Roles", icon: Users },
           { id: "settings", labelAr: "إعدادات الموقع", labelEn: "Site Settings", icon: Settings },
           { id: "audit", labelAr: "سجل التدقيق", labelEn: "Audit Logs", icon: History },
@@ -108,6 +111,7 @@ export function AdminShell({ me }: { me: MeResponse }) {
           {tab === "articles" && <AdminArticlesPanel />}
           {tab === "partners" && <AdminPartnersPanel />}
           {tab === "inbox" && <AdminInboxPanel />}
+          {tab === "content" && isAdmin && <AdminSiteContentPanel />}
           {tab === "users" && isAdmin && <AdminUsersPanel />}
           {tab === "settings" && isAdmin && <AdminSettingsPanel />}
           {tab === "audit" && isAdmin && <AdminAuditLogsPanel />}

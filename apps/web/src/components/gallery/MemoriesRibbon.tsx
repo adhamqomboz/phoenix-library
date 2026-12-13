@@ -8,11 +8,13 @@ import { Photo } from "@/components/ui/Photo";
 import { useTranslations } from "next-intl";
 
 import { useLocalized } from "@/lib/use-localized";
+import { usePhotos } from "@/lib/use-photos";
 import {
   allLibraryMemories,
   libraryMemoriesRowOne,
   libraryMemoriesRowTwo,
   type LibraryMemory,
+  type PhoenixPhoto,
 } from "@/lib/phoenix-media";
 
 interface MemoriesRibbonProps {
@@ -34,6 +36,17 @@ function frameSizeClass(aspect: LibraryMemory["aspect"], compact: boolean) {
   return "h-60 w-60 sm:h-68 sm:w-68";
 }
 
+/** A memory with its photo and its chapter and story in the visitor's language. */
+function useMemoryView() {
+  const t = useTranslations("memories.items");
+  const photos = usePhotos();
+  return (m: LibraryMemory): { photo: PhoenixPhoto; chapter: string; story: string } => ({
+    photo: photos[m.key],
+    chapter: t(`${m.key}.chapter`),
+    story: t(`${m.key}.story`),
+  });
+}
+
 function MemoryTile({
   item,
   compact,
@@ -43,7 +56,8 @@ function MemoryTile({
   compact: boolean;
   onSelect: (m: LibraryMemory) => void;
 }) {
-  const { isRtl, l } = useLocalized();
+  const { isRtl } = useLocalized();
+  const { photo, chapter, story } = useMemoryView()(item);
   return (
     <button
       type="button"
@@ -52,24 +66,24 @@ function MemoryTile({
       className={`group relative flex-shrink-0 overflow-hidden rounded-2xl border border-gold/20 bg-espresso text-start shadow-md transition-all duration-500 hover:-translate-y-2 hover:scale-[1.03] hover:border-gold/80 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${frameSizeClass(item.aspect, compact)}`}
     >
       <Photo
-        src={item.photo.url}
-        alt={l(item.photo.altAr, item.photo.altEn)}
+        src={photo.url}
+        alt={photo.alt}
         className="h-100 w-100 object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         sizes="320px"
       />
       <div className="event-card-scrim absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-95" />
       <div className="absolute inset-x-3 top-3 d-flex align-items-center justify-content-between gap-2">
         <span className="rounded-pill border border-espresso-foreground/20 bg-espresso/75 px-2.5 py-0.5 text-[11px] fw-semibold text-gold backdrop-blur-md">
-          {l(item.chapterAr, item.chapterEn)}
+          {chapter}
         </span>
       </div>
       <div className="absolute inset-x-0 bottom-0 p-4">
         <p className="font-editorial text-base leading-snug fw-bold text-espresso-foreground transition-colors duration-300 group-hover:text-gold sm:text-lg">
-          {l(item.photo.captionAr, item.photo.captionEn)}
+          {photo.caption}
         </p>
         <div className="d-grid grid-rows-[0fr] opacity-0 transition-all duration-400 ease-out group-hover:mt-1.5 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:mt-1.5 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
           <p className="overflow-hidden line-clamp-2 text-xs leading-relaxed text-espresso-foreground/88">
-            {l(item.storyAr, item.storyEn)}
+            {story}
           </p>
         </div>
       </div>
@@ -84,15 +98,16 @@ export function MemoriesRibbon({
   subtitle,
 }: MemoriesRibbonProps) {
   const t = useTranslations("memories");
-  const { l } = useLocalized();
+  const view = useMemoryView();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const openMemory = (item: LibraryMemory) => {
-    const idx = allLibraryMemories.findIndex((m) => m.id === item.id);
+    const idx = allLibraryMemories.findIndex((m) => m.key === item.key);
     setActiveIndex(idx >= 0 ? idx : 0);
   };
 
-  const activeMemory = activeIndex !== null ? allLibraryMemories[activeIndex] : undefined;
+  const activeItem = activeIndex !== null ? allLibraryMemories[activeIndex] : undefined;
+  const activeMemory = activeItem ? view(activeItem) : undefined;
 
   const step = (delta: number) => {
     setActiveIndex((prev) => {
@@ -111,7 +126,7 @@ export function MemoriesRibbon({
           </div>
           <Button asChild size="sm" variant="onDark">
             <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-              <span>@phoenix_library1</span>
+              <span>{t("instagramHandle")}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </Button>
@@ -123,7 +138,7 @@ export function MemoriesRibbon({
         <div className="memories-row memories-edge-mask overflow-hidden py-2" dir="ltr">
           <div className="memories-track gap-4 sm:gap-5">
             {[...libraryMemoriesRowOne, ...libraryMemoriesRowOne].map((item, idx) => (
-              <MemoryTile key={`r1-${item.id}-${idx}`} item={item} compact={compact} onSelect={openMemory} />
+              <MemoryTile key={`r1-${item.key}-${idx}`} item={item} compact={compact} onSelect={openMemory} />
             ))}
           </div>
         </div>
@@ -132,7 +147,7 @@ export function MemoriesRibbon({
           <div className="memories-row memories-edge-mask overflow-hidden py-2" dir="ltr">
             <div className="memories-track-reverse gap-4 sm:gap-5">
               {[...libraryMemoriesRowTwo, ...libraryMemoriesRowTwo].map((item, idx) => (
-                <MemoryTile key={`r2-${item.id}-${idx}`} item={item} compact={false} onSelect={openMemory} />
+                <MemoryTile key={`r2-${item.key}-${idx}`} item={item} compact={false} onSelect={openMemory} />
               ))}
             </div>
           </div>
@@ -146,7 +161,7 @@ export function MemoriesRibbon({
               <div className="relative max-h-[64vh] overflow-hidden bg-espresso">
                 <Photo
                   src={activeMemory.photo.url}
-                  alt={l(activeMemory.photo.altAr, activeMemory.photo.altEn)}
+                  alt={activeMemory.photo.alt}
                   className="max-h-[64vh] w-100 object-contain"
                   sizes="(min-width: 768px) 768px, 100vw"
                   loading="eager"
@@ -155,13 +170,13 @@ export function MemoriesRibbon({
               <div className="p-6">
                 <DialogHeader className="text-start">
                   <DialogTitle className="font-editorial text-2xl fw-bold text-espresso-foreground">
-                    {l(activeMemory.photo.captionAr, activeMemory.photo.captionEn)}
+                    {activeMemory.photo.caption}
                   </DialogTitle>
                   <DialogDescription className="text-sm leading-relaxed text-espresso-foreground/82">
-                    {l(activeMemory.storyAr, activeMemory.storyEn)}
+                    {activeMemory.story}
                   </DialogDescription>
                   <p className="text-xs text-gold">
-                    {l(activeMemory.chapterAr, activeMemory.chapterEn)} · {(activeIndex ?? 0) + 1} /{" "}
+                    {activeMemory.chapter} · {(activeIndex ?? 0) + 1} /{" "}
                     {allLibraryMemories.length}
                   </p>
                 </DialogHeader>

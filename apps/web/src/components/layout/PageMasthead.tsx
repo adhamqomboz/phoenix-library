@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 import { Photo } from "@/components/ui/Photo";
 import type { PhoenixPhoto } from "@/lib/phoenix-media";
-import { pick } from "@/lib/localized";
 
 type Tone = "burgundy" | "night" | "plain";
 
@@ -11,7 +10,6 @@ type Tone = "burgundy" | "night" | "plain";
  * poster scale, the lead, and an optional pair of photographs or custom aside.
  */
 export function PageMasthead({
-  locale,
   title,
   lead,
   tone = "burgundy",
@@ -19,7 +17,6 @@ export function PageMasthead({
   aside,
   children,
 }: {
-  locale: string;
   title: string;
   lead?: ReactNode;
   tone?: Tone;
@@ -34,10 +31,10 @@ export function PageMasthead({
     (photos && photos.length > 0 ? (
       <div className="phx-masthead__photos">
         {photos.slice(0, 2).map((photo, i) => (
-          <figure key={photo.url} className="phx-photo">
+          <figure key={photo.key} className="phx-photo">
             <Photo
               src={photo.url}
-              alt={pick(locale, photo.altAr, photo.altEn)}
+              alt={photo.alt}
               sizes={i === 0 ? "(min-width: 1024px) 24vw, 60vw" : "(min-width: 1024px) 16vw, 40vw"}
               loading="eager"
             />
