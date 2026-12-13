@@ -15,11 +15,12 @@ import { Photo } from "@/components/ui/Photo";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api, ApiError } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth";
-import { phoenixMedia } from "@/lib/phoenix-media";
+import { usePhotos } from "@/lib/use-photos";
 import { useLocalized } from "@/lib/use-localized";
 
 export default function LoginPage() {
   const { l } = useLocalized();
+  const { emblemWall } = usePhotos();
   const { setMe } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -99,8 +100,8 @@ export default function LoginPage() {
       <div className="d-grid overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:grid-cols-12">
         <div className="relative hidden min-h-[420px] lg:col-span-5 lg:block">
           <Photo
-            src={phoenixMedia.emblemWall.url}
-            alt={l(phoenixMedia.emblemWall.altAr, phoenixMedia.emblemWall.altEn)}
+            src={emblemWall.url}
+            alt={emblemWall.alt}
             className="h-100 w-100 object-cover"
             sizes="400px"
             loading="eager"

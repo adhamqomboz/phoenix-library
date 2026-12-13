@@ -66,7 +66,8 @@
     "menu": "Menu",
     "readerDashboard": "Reader Dashboard",
     "adminDashboard": "Admin Dashboard",
-    "signInOrRegister": "Sign In / Register"
+    "signInOrRegister": "Sign In / Register",
+    "libraryName": "Phoenix Library"
   },
   "footer": {
     "motto": "From the Rubble, Knowledge Rises · Gaza",
@@ -83,7 +84,10 @@
     "support": "Donate, Volunteer & Partner",
     "contact": "Contact Us",
     "reader": "Reader Dashboard",
-    "bottom": "Phoenix Library — Non-commercial community lending library · Gaza, Palestine"
+    "bottom": "Phoenix Library — Non-commercial community lending library · Gaza, Palestine",
+    "libraryName": "Phoenix Library",
+    "closeLead": "From the rubble, ",
+    "closeEmphasis": "knowledge rises"
   },
   "notFound": {
     "title": "Page not found",
@@ -122,7 +126,90 @@
     "title": "Phoenix Library Photo & Memories Ribbon",
     "subtitle": "Hover any photograph to pause and read its memory, or click to view full-size.",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "instagramHandle": "@phoenix_library1",
+    "items": {
+      "childrenHall": {
+        "chapter": "Heart of the Library",
+        "story": "Gaza's children gathered before Phoenix Library's lit bookshelves in a free, warm reading refuge."
+      },
+      "cinemaNight": {
+        "chapter": "Cinema Evenings",
+        "story": "Film screenings for children and adults followed by lively community discussions."
+      },
+      "emblemWall": {
+        "chapter": "The Phoenix Wall",
+        "story": "Before the signature burgundy wall and Phoenix Library emblem rising from open pages."
+      },
+      "youngReaders": {
+        "chapter": "Youngest Readers",
+        "story": "Smiles from our youngest visitors finding joy and imagination among illustrated stories."
+      },
+      "readerCoffee": {
+        "chapter": "Reading Corner",
+        "story": "A quiet hour with a book and coffee inside Phoenix Library's cozy reading nook."
+      },
+      "shelvesDesk": {
+        "chapter": "Living Shelves",
+        "story": "Hand-built wooden shelves housing thousands of pages open for free community lending."
+      },
+      "coffeeHeadphones": {
+        "chapter": "Journal & Podcast",
+        "story": "Book reviews, audio conversations, and literary reflections straight from Gaza."
+      },
+      "interiorDetails": {
+        "chapter": "Sanctuary Details",
+        "story": "Arabic calligraphy, warm lighting, and thoughtful details crafted to feel like home."
+      },
+      "litBookcase": {
+        "chapter": "Reading Hall",
+        "story": "The backlit glass bookcase safeguarding heritage volumes and novels for local readers."
+      },
+      "studyTable": {
+        "chapter": "Writing Table",
+        "story": "A quiet desk where students and young writers work on research and creative drafts."
+      },
+      "foundersFlag": {
+        "chapter": "The Founders",
+        "story": "Co-founders Omar Hamad and Ibrahim Al-Masri, who turned book rescue into a living library."
+      },
+      "rescueHall": {
+        "chapter": "First Rescues",
+        "story": "Pulling surviving volumes from destroyed libraries in Gaza to protect cultural memory."
+      },
+      "candlelightBooks": {
+        "chapter": "By Candlelight",
+        "story": "Sorting, cleaning, and cataloging rescued books by candlelight through power blackouts."
+      },
+      "displacementCart": {
+        "chapter": "13 Displacements",
+        "story": "Carried across thirteen displacements on simple carts so no rescued book was left behind."
+      },
+      "rubbleBooks": {
+        "chapter": "Beneath the Rubble",
+        "story": "The scene that sparked the mission: hundreds of scattered volumes recovered one by one."
+      },
+      "tentBooks": {
+        "chapter": "The Tent Archive",
+        "story": "Before finding four walls, displacement tents sheltered bags of rescued books safely."
+      },
+      "rescueShelves": {
+        "chapter": "Collapsed Shelves",
+        "story": "Gathering rare editions and academic texts from collapsed shelves for Gaza's readers."
+      },
+      "packingBooks": {
+        "chapter": "Packing With Care",
+        "story": "Carefully packing each surviving book into bags to protect pages until opening day."
+      },
+      "bookShelves": {
+        "chapter": "Reader Returns",
+        "story": "Every book returned to a shelf welcomes back a reader seeking stories and knowledge."
+      },
+      "openBooksArt": {
+        "chapter": "Open Pages",
+        "story": "Because the written word endures — Phoenix Library opens its window from Gaza to the world."
+      }
+    }
   },
   "home": {
     "eyebrow": "Phoenix Library · Gaza, Palestine",
@@ -169,6 +256,254 @@
     "media": {
       "title": "Media Coverage",
       "body": "International and Palestinian outlets have covered the founding of Phoenix Library in Gaza."
+    },
+    "ledgerAria": "Live catalog figures",
+    "journey": {
+      "rubble": {
+        "mark": "Under the rubble",
+        "body": "Omar Hamad and Ibrahim Al-Masri pulled hundreds of books from the Red Crescent, Edward Said (Beit Lahia) and Islamic University libraries."
+      },
+      "displacements": {
+        "count": "13",
+        "unit": "displacements",
+        "body": "They carried the books on simple carts and kept them safe in tents through every move."
+      },
+      "candlelight": {
+        "mark": "By candlelight",
+        "body": "The surviving books were sorted and ordered by candlelight, one volume at a time."
+      },
+      "shelves": {
+        "mark": "Living shelves",
+        "body": "Today Phoenix Library opens its doors free to every child, reader and researcher in Gaza."
+      }
+    },
+    "shelf": {
+      "title": "Pick a Shelf",
+      "body": "Every book is lent free. Pick a subject and browse what is available to borrow now.",
+      "aria": "Catalog categories",
+      "count": "{n, plural, one {{count} title} other {{count} titles}}"
+    },
+    "featuredEmpty": "No featured titles in the catalog yet.",
+    "appealFacts": {
+      "aria": "What your support covers",
+      "rent": "Rent",
+      "electricity": "Electricity",
+      "internet": "Internet",
+      "stipends": "Stipends for a team of five"
+    },
+    "outlets": {
+      "first": "L'Orient Today",
+      "second": "Days of Palestine",
+      "third": "Shareable"
+    },
+    "partnersTitle": "Partners & Cultural Allies"
+  },
+  "about": {
+    "title": "About Phoenix Library",
+    "lead": "Phoenix Library is a Palestinian community cultural library in Gaza founded by Omar Hamad and Ibrahim Al-Masri, born from rescuing books beneath the rubble and offering free reading access to children, students, and researchers.",
+    "vision": {
+      "title": "Vision",
+      "body": "To serve as an enduring cultural beacon preserving Palestinian memory, nurturing free access to knowledge, and connecting Gaza's readers with the world."
+    },
+    "mission": {
+      "title": "Mission",
+      "body": "Providing free community book lending without commercial barriers, documenting rescued books, and hosting inclusive literary programs for students, children, and writers."
+    },
+    "founders": {
+      "title": "Founders & Sanctuary Team",
+      "first": {
+        "name": "Omar Hamad",
+        "role": "Co-Founder — Phoenix Library Initiative"
+      },
+      "second": {
+        "name": "Ibrahim Al-Masri",
+        "role": "Co-Founder — Phoenix Library Initiative"
+      }
+    },
+    "timeline": {
+      "title": "Photographic Timeline",
+      "hint": "Hover each milestone to reveal its story",
+      "rescue": {
+        "period": "Grassroots Rescue",
+        "title": "Rescuing Books From the Rubble",
+        "desc": "Omar Hamad and Ibrahim Al-Masri rescued surviving volumes from the Red Crescent (~100 books), Edward Said Library in Beit Lahia (~70 books), and the Islamic University (~1,000 books)."
+      },
+      "displacement": {
+        "period": "13 Displacements",
+        "title": "The Tent Library & Candlelight Cataloging",
+        "desc": "Carried across thirteen displacements on simple carts and safeguarded inside tents, the rescued books were sorted and protected by candlelight through blackouts."
+      },
+      "opening": {
+        "period": "Opening the Sanctuary",
+        "title": "Opening Phoenix Library in Gaza",
+        "desc": "After two months searching for a quiet refuge and five months building it with global solidarity, Phoenix Library opened free of charge for Gaza's readers and children."
+      },
+      "today": {
+        "period": "Today & Beyond",
+        "title": "Living Cultural Hub & Global Digital Platform",
+        "desc": "Today the sanctuary hosts reading circles, poetry nights, cinema screenings, and creative writing workshops alongside an online lending catalog and rescued-books archive."
+      }
+    },
+    "ribbon": {
+      "title": "Phoenix Library Photo & Memories Ribbon",
+      "subtitle": "Twenty real photographs tracing our journey from rubble and tents to glowing shelves and cinema evenings in Gaza."
+    },
+    "press": {
+      "title": "Media Coverage & Community Impact",
+      "body": "Phoenix Library has been featured by international and Palestinian publications including L'Orient Today, Days of Palestine, and Shareable, highlighting rescued heritage books, free lending, and plans for an in-library podcast space.",
+      "catalogCta": "Browse Catalog",
+      "supportCta": "Support Us"
+    }
+  },
+  "catalog": {
+    "title": "Phoenix Library Catalog",
+    "lead": "Search by title, author, or ISBN, inspect physical copy availability on our shelves, and reserve books for free lending.",
+    "demoNotice": "Entries labeled 'Demo' are sample records demonstrating multi-copy lending until the library uploads its official inventory.",
+    "results": "Showing {total} books",
+    "empty": "No books matched your filters."
+  },
+  "archive": {
+    "title": "Rescued Books Archive",
+    "lead": "Every book carries a story of survival. This exhibition documents rescued volumes, their origins, conservation state, and cultural significance while honoring copyright boundaries.",
+    "demoNotice": "Current entries are clearly marked demo records demonstrating the exhibition format until official archival records are approved."
+  },
+  "events": {
+    "title": "Events & Workshops",
+    "lead": "Reading circles, poetry evenings, cinema screenings followed by discussions, and creative writing workshops — registration closes automatically at capacity.",
+    "ribbon": {
+      "title": "Moments From Our Gatherings & Screenings",
+      "subtitle": "Real moments from cinema nights, reading circles, and children's gatherings — hover or click any photo."
+    }
+  },
+  "journal": {
+    "title": "Cultural Journal & Reviews",
+    "lead": "Literary essays, reviews from our shelves, library updates, and reader reflections from Gaza."
+  },
+  "podcast": {
+    "title": "Phoenix Library Podcast",
+    "lead": "A dedicated home for Phoenix Library's planned in-library podcast corner — sharing writer interviews, reader voices, and book rescue stories globally.",
+    "demoNotice": "Displayed episodes are demo placeholders ready for official audio links via the Admin Dashboard.",
+    "minutes": "{minutes} min",
+    "audioEpisode": "Audio Episode",
+    "listen": "Listen to Episode"
+  },
+  "support": {
+    "title": "Support Phoenix Library",
+    "lead": "Phoenix Library stays alive through community solidarity, book donations, volunteers, and cultural partnerships.",
+    "giveCta": "Give via the Official Chuffed Appeal",
+    "appeal": {
+      "title": "Verified Chuffed Emergency Appeal",
+      "body": "To keep every service free for Gaza's children and readers, our official Chuffed appeal funds four urgent needs: premises rent, electricity & power, internet connectivity, and basic stipends for our team of five.",
+      "cta": "Open Official Chuffed Campaign"
+    },
+    "cards": {
+      "shelves": "Enrich the Shelves",
+      "volunteer": "Volunteer & Catalog",
+      "partnerships": "Cultural Partnerships"
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "lead": "We welcome inquiries from readers, researchers, journalists, and international supporters.",
+    "location": "Location",
+    "hours": "Opening Hours",
+    "email": "Email",
+    "instagram": "Instagram @phoenix_library1",
+    "faq": {
+      "title": "FAQ",
+      "q1": "Does Phoenix Library sell books?",
+      "a1": "No. Phoenix Library is strictly a non-commercial community lending library.",
+      "q2": "How do I reserve a book?",
+      "a2": "Create a free reader account, select an available copy from the catalog, click Reserve Copy, and track approval in your Reader Dashboard.",
+      "q3": "Can rare books be borrowed off-site?",
+      "a3": "Rare and heritage volumes are restricted to in-library reference to ensure preservation."
+    },
+    "sendMessage": "Send a Message"
+  },
+  "media": {
+    "logo": {
+      "alt": "Official Phoenix Library emblem",
+      "caption": "Phoenix Library emblem — rising from books"
+    },
+    "childrenHall": {
+      "alt": "Children of Gaza gathered inside Phoenix Library in front of lit bookshelves",
+      "caption": "Gaza's children inside Phoenix Library"
+    },
+    "emblemWall": {
+      "alt": "Co-founder Omar Hamad before the burgundy Phoenix Library wall and shelves",
+      "caption": "Inside Phoenix Library before the emblem wall"
+    },
+    "shelvesDesk": {
+      "alt": "Phoenix Library dark wood bookshelves, reading desk, and burgundy wall",
+      "caption": "Quiet reading shelves at Phoenix Library"
+    },
+    "cinemaNight": {
+      "alt": "Evening cinema screening and cultural gathering inside Phoenix Library",
+      "caption": "Community cinema night at the library"
+    },
+    "interiorDetails": {
+      "alt": "Phoenix Library interior details: Arabic calligraphy, shelves, and reading nooks",
+      "caption": "Library details: calligraphy, shelves, and warmth"
+    },
+    "litBookcase": {
+      "alt": "Warmly lit glass bookcase inside Phoenix Library",
+      "caption": "Backlit bookcase in the reading hall"
+    },
+    "foundersFlag": {
+      "alt": "Phoenix Library co-founders Omar Hamad and Ibrahim Al-Masri with the Palestinian flag",
+      "caption": "Co-founders Omar Hamad & Ibrahim Al-Masri"
+    },
+    "candlelightBooks": {
+      "alt": "Organizing stacks of rescued books by candlelight in Gaza",
+      "caption": "Cataloging rescued books by candlelight"
+    },
+    "rescueHall": {
+      "alt": "Rescuing books inside a destroyed library hall in Gaza",
+      "caption": "Rescuing surviving volumes from a bombed library"
+    },
+    "rubbleBooks": {
+      "alt": "Hundreds of books scattered across the rubble of a destroyed library in Gaza",
+      "caption": "Books buried beneath the rubble before rescue"
+    },
+    "rescueShelves": {
+      "alt": "Pulling surviving books from collapsed library shelves in Gaza",
+      "caption": "Retrieving books from collapsed shelves"
+    },
+    "displacementCart": {
+      "alt": "Transporting sacks of rescued books on a cart during displacement in Gaza",
+      "caption": "Thirteen displacements carrying rescued books"
+    },
+    "packingBooks": {
+      "alt": "Carefully packing rescued books into bags for safekeeping",
+      "caption": "Packing surviving volumes for safekeeping"
+    },
+    "tentBooks": {
+      "alt": "Bags filled with rescued books safeguarded inside a displacement tent",
+      "caption": "Safeguarding the library inside a tent"
+    },
+    "readerCoffee": {
+      "alt": "Reader enjoying a book and cup of coffee in a cozy Phoenix Library armchair",
+      "caption": "A quiet reading moment with coffee"
+    },
+    "bookShelves": {
+      "alt": "Reader holding a book in front of Phoenix Library's glowing shelves",
+      "caption": "Among Phoenix Library's shelves"
+    },
+    "studyTable": {
+      "alt": "Open book and coffee cup on a wooden reading desk at Phoenix Library",
+      "caption": "At the wooden reading table"
+    },
+    "youngReaders": {
+      "alt": "Smiling young children visiting Phoenix Library in Gaza",
+      "caption": "Phoenix Library's youngest readers"
+    },
+    "coffeeHeadphones": {
+      "alt": "Novel, coffee cup, stack of books, and headphones on a Phoenix Library desk",
+      "caption": "Books, reviews, and voices from the library"
+    },
+    "openBooksArt": {
+      "alt": "Artistic composition of open books from Phoenix Library's Instagram",
+      "caption": "An open window into the world of books"
     }
   }
 }

@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { apiGet } from "@/lib/api-server";
 import { formatDate, pick } from "@/lib/localized";
 import { getEventPhoto } from "@/lib/phoenix-media";
+import { getPhotos } from "@/lib/photos-server";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,7 @@ export default async function EventDetailPage({ params }: PageProps<"/[locale]/e
   const l = (ar: string, en: string) => pick(locale, ar, en);
 
   const event = await apiGet<EventItem>(`/events/${encodeURIComponent(slug)}`);
-  const fallbackPhoto = getEventPhoto(event.category, 0);
+  const fallbackPhoto = getEventPhoto(await getPhotos(locale), event.category, 0);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">

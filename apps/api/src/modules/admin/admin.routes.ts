@@ -15,6 +15,7 @@ import {
   updateContactSchema,
   updateDonationSchema,
   updateEventRegistrationSchema,
+  updateSiteContentSchema,
   updateSiteSettingsSchema,
   updateUserRolesSchema,
   updateUserStatusSchema,
@@ -22,10 +23,12 @@ import {
   uuidParamSchema,
 } from "@phoenix/shared";
 import { type Request, Router } from "express";
+import { z } from "zod";
 
 import { authenticate, requireRole } from "../../middlewares/auth";
 import { validate, validQuery } from "../../middlewares/validate";
 import * as reader from "../reader/reader.service";
+import * as siteContent from "../site/site-content.service";
 import * as catalogAdmin from "./admin-catalog.service";
 import * as circAdmin from "./admin-circulation.service";
 import * as sysAdmin from "./admin-system.service";
@@ -267,6 +270,28 @@ adminRouter.get("/settings", requireRole("admin"), async (_req, res) => {
 });
 adminRouter.patch("/settings", requireRole("admin"), validate({ body: updateSiteSettingsSchema }), async (req, res) => {
   res.json(await sysAdmin.updateAdminSettings(req.body, actor(req)));
+});
+
+adminRouter.get("/site-content", requireRole("admin"), async (_req, res) => {
+  res.json(await siteContent.getSiteContent());
+});
+adminRouter.put("/site-content", requireRole("admin"), validate({ body: updateSiteContentSchema }), async (req, res) => {
+  res.json(await siteContent.replaceSiteContent(req.body, actor(req)));
+});
+
+const previewTokenSchema = z.object({ token: z.uuid() });
+adminRouter.put(
+  "/site-content/preview/:token",
+  requireRole("admin"),
+  validate({ params: previewTokenSchema, body: updateSiteContentSchema }),
+  (req, res) => {
+    siteContent.setPreview(req.params.token as string, req.body);
+    res.status(204).end();
+  },
+);
+adminRouter.delete("/site-content/preview/:token", requireRole("admin"), validate({ params: previewTokenSchema }), (req, res) => {
+  siteContent.deletePreview(req.params.token as string);
+  res.status(204).end();
 });
 
 adminRouter.get("/audit-logs", requireRole("admin"), validate({ query: adminListQuerySchema }), async (req, res) => {

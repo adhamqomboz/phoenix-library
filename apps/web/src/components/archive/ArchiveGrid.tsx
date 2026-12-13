@@ -10,9 +10,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Photo } from "@/components/ui/Photo";
 import { getRescuedPhoto } from "@/lib/phoenix-media";
 import { useLocalized } from "@/lib/use-localized";
+import { usePhotos } from "@/lib/use-photos";
 
 export function ArchiveGrid({ items }: { items: RescuedBook[] }) {
   const { l, date } = useLocalized();
+  const photos = usePhotos();
   const [selected, setSelected] = useState<{ item: RescuedBook; imageUrl: string } | null>(null);
 
   if (items.length === 0) {
@@ -27,7 +29,7 @@ export function ArchiveGrid({ items }: { items: RescuedBook[] }) {
     <>
       <div className="d-grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {items.map((item, idx) => {
-          const photoUrl = item.imageUrl || getRescuedPhoto(idx).url;
+          const photoUrl = item.imageUrl || getRescuedPhoto(photos, idx).url;
           return (
             <article key={item.id} className="d-flex flex-col overflow-hidden rounded-xl border border-border bg-card">
               <div className="relative h-52 overflow-hidden bg-secondary">

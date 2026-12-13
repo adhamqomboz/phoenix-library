@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { isEventRegistrationOpen } from "@/lib/library-rules";
 import { getEventPhoto } from "@/lib/phoenix-media";
 import { useLocalized } from "@/lib/use-localized";
+import { usePhotos } from "@/lib/use-photos";
 
 const KNOWN_CATEGORIES = ["reading_circle", "children", "workshop", "cinema"] as const;
 
@@ -30,7 +31,7 @@ export function EventHoverCard({ event, index }: { event: EventItem; index: numb
 
   const open = isEventRegistrationOpen(event);
   const pct = Math.min(100, Math.round((event.registeredCount / Math.max(1, event.capacity)) * 100));
-  const photo = getEventPhoto(event.category, index);
+  const photo = getEventPhoto(usePhotos(), event.category, index);
   const statusLabel = open
     ? t("seatsLeft", { left: event.spotsLeft, capacity: event.capacity })
     : event.status === "cancelled"

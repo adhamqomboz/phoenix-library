@@ -9,7 +9,7 @@ import { Photo } from "@/components/ui/Photo";
 import { Link } from "@/i18n/navigation";
 import { apiGet } from "@/lib/api-server";
 import { pick } from "@/lib/localized";
-import { phoenixMedia } from "@/lib/phoenix-media";
+import { getPhotos } from "@/lib/photos-server";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +29,7 @@ export default async function BookDetailsPage({ params }: PageProps<"/[locale]/c
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const l = (ar: string, en: string) => pick(locale, ar, en);
+  const photos = await getPhotos(locale);
 
   const book = await apiGet<BookDetail>(`/books/${encodeURIComponent(slug)}`);
 
@@ -42,7 +43,7 @@ export default async function BookDetailsPage({ params }: PageProps<"/[locale]/c
         <div className="d-grid gap-6 md:grid-cols-12">
           <div className="overflow-hidden rounded-xl border border-border bg-secondary md:col-span-4">
             <Photo
-              src={book.coverUrl || (book.isRescued ? phoenixMedia.candlelightBooks.url : phoenixMedia.shelvesDesk.url)}
+              src={book.coverUrl || (book.isRescued ? photos.candlelightBooks.url : photos.shelvesDesk.url)}
               alt={l(book.titleAr, book.titleEn)}
               className="h-64 w-100 object-cover md:h-full"
               sizes="(min-width: 768px) 33vw, 100vw"

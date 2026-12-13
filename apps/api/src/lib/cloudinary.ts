@@ -17,6 +17,51 @@ if (cloudinaryEnabled) {
   });
 }
 
+/** Turns a Cloudinary failure into an error that says whose fault it is. */
+function uploadError(httpCode: number | undefined): AppError {
+  if (httpCode === 403) {
+    // Valid key, but its role lacks the "create" permission on assets.
+    return new AppError(
+      503,
+      "CLOUDINARY_FORBIDDEN",
+      "The Cloudinary API key is not allowed to upload images (missing permission)",
+    );
+  }
+  if (httpCode === 401) {
+    return new AppError(
+      503,
+      "CLOUDINARY_AUTH_FAILED",
+      "Image storage rejected the server's credentials (check the Cloudinary settings)",
+    );
+  }
+  if (httpCode === 400) {
+    return new AppError(422, "UPLOAD_REJECTED", "The image could not be processed; try another file");
+  }
+  return new AppError(502, "UPLOAD_FAILED", "Image upload failed");
+}
+
+/**
+ * Checks the Cloudinary credentials once at startup, so a wrong cloud name or key
+ * shows up in the server log instead of on the first upload.
+ */
+export async function verifyCloudinaryCredentials(): Promise<void> {
+  if (!cloudinaryEnabled) {
+    logger.warn("Cloudinary is not configured: image uploads are disabled");
+    return;
+  }
+  try {
+    await cloudinary.api.ping();
+    logger.info({ cloudName: env.CLOUDINARY_CLOUD_NAME }, "Cloudinary credentials verified");
+  } catch (err) {
+    const e = err as { error?: { message?: string; http_code?: number } };
+    logger.error(
+      { cloudName: env.CLOUDINARY_CLOUD_NAME, httpCode: e?.error?.http_code, reason: e?.error?.message },
+      "Cloudinary rejected the configured credentials: image uploads will fail. " +
+        "Check CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.",
+    );
+  }
+}
+
 export interface UploadBackend {
   uploadBuffer(buffer: Buffer, folder: UploadFolder): Promise<UploadResult>;
   destroy(publicId: string): Promise<void>;
@@ -36,8 +81,9 @@ const defaultBackend: UploadBackend = {
         },
         (err, result) => {
           if (err || !result) {
-            logger.error({ err }, "Cloudinary upload failed");
-            return reject(new AppError(502, "UPLOAD_FAILED", "Image upload failed"));
+            const httpCode = err?.http_code;
+            logger.error({ httpCode, reason: err?.message }, "Cloudinary upload failed");
+            return reject(uploadError(httpCode));
           }
           resolve({ url: result.secure_url, publicId: result.public_id });
         },

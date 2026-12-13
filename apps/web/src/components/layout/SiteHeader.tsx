@@ -9,8 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useAuth } from "@/lib/auth";
-import { pick } from "@/lib/localized";
-import { phoenixMedia } from "@/lib/phoenix-media";
+import { usePhotos } from "@/lib/use-photos";
 import { THEME_COOKIE, type Theme } from "@/lib/theme";
 
 import { NAV_LINKS } from "./nav-links";
@@ -18,6 +17,7 @@ import { NAV_LINKS } from "./nav-links";
 export function SiteHeader({ initialTheme }: { initialTheme: Theme }) {
   const t = useTranslations("header");
   const tNav = useTranslations("nav");
+  const { logo } = usePhotos();
   const locale = useLocale();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -58,15 +58,15 @@ export function SiteHeader({ initialTheme }: { initialTheme: Theme }) {
         <Link href="/" className="d-flex align-items-center gap-3 text-foreground transition-opacity hover:opacity-90">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={phoenixMedia.logo.url}
-            alt={pick(locale, phoenixMedia.logo.altAr, phoenixMedia.logo.altEn)}
+            src={logo.url}
+            alt={logo.alt}
             width={42}
             height={42}
             className="h-10 w-10 rounded-pill border border-primary/40 bg-ivory object-contain p-0.5 shadow-xs"
           />
           <div className="leading-tight">
             <span className="font-editorial d-block text-xl fw-bold tracking-tight text-foreground">
-              {pick(locale, "مكتبة العنقاء", "Phoenix Library")}
+              {t("libraryName")}
             </span>
             <span className="d-block text-[11px] text-muted-foreground">{t("tagline")}</span>
           </div>
@@ -132,7 +132,7 @@ export function SiteHeader({ initialTheme }: { initialTheme: Theme }) {
             </SheetTrigger>
             <SheetContent side={locale === "ar" ? "right" : "left"} className="w-72">
               <SheetHeader>
-                <SheetTitle className="font-editorial">{pick(locale, "مكتبة العنقاء", "Phoenix Library")}</SheetTitle>
+                <SheetTitle className="font-editorial">{t("libraryName")}</SheetTitle>
               </SheetHeader>
               <div className="mt-6 d-flex flex-col gap-3">
                 <Link

@@ -9,9 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { getJournalPhoto } from "@/lib/phoenix-media";
 import { useLocalized } from "@/lib/use-localized";
+import { usePhotos } from "@/lib/use-photos";
 
 export function JournalList({ articles }: { articles: ArticleListItem[] }) {
   const { l, date } = useLocalized();
+  const photos = usePhotos();
   const [kind, setKind] = useState("all");
 
   const filtered = kind === "all" ? articles : articles.filter((a) => a.kind === kind);
@@ -54,7 +56,7 @@ export function JournalList({ articles }: { articles: ArticleListItem[] }) {
 
       <div className="mt-8 d-grid gap-6 md:grid-cols-2">
         {filtered.map((art, idx) => {
-          const imageUrl = art.imageUrl || getJournalPhoto(idx).url;
+          const imageUrl = art.imageUrl || getJournalPhoto(photos, idx).url;
           return (
             <article key={art.id} className="d-flex flex-col overflow-hidden rounded-xl border border-border bg-card">
               <div className="relative h-52 overflow-hidden bg-secondary">

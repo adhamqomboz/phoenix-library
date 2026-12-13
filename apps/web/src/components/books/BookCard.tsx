@@ -6,6 +6,7 @@ import { Photo } from "@/components/ui/Photo";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/localized";
 import { getCatalogPhoto } from "@/lib/phoenix-media";
+import { usePhotos } from "@/lib/use-photos";
 
 /** Card used on the home page and in the catalog grid. `index` picks a placeholder photo. */
 export function BookCard({ book, index, description }: { book: BookListItem; index: number; description?: string }) {
@@ -13,7 +14,7 @@ export function BookCard({ book, index, description }: { book: BookListItem; ind
   const tCommon = useTranslations("common");
   const locale = useLocale();
   const l = (ar: string, en: string) => pick(locale, ar, en);
-  const photo = getCatalogPhoto(index);
+  const photo = getCatalogPhoto(usePhotos(), index);
 
   return (
     <Link href={`/catalog/${book.slug}`} className="phx-book">

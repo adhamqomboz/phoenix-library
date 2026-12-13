@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { PageMasthead } from "@/components/layout/PageMasthead";
 import { Link } from "@/i18n/navigation";
 import { apiGetOrNull } from "@/lib/api-server";
-import { pick } from "@/lib/localized";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +27,8 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
   const { locale } = await params;
   setRequestLocale(locale);
   const sp = await searchParams;
-  const l = (ar: string, en: string) => pick(locale, ar, en);
+  const t = await getTranslations({ locale, namespace: "catalog" });
+  const tCommon = await getTranslations({ locale, namespace: "common" });
 
   const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
   const q = str("q");
@@ -68,36 +68,27 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
   return (
     <div>
       <PageMasthead
-        locale={locale}
         tone="plain"
-        title={l("فهرس مكتبة العنقاء", "Phoenix Library Catalog")}
-        lead={l(
-          "ابحث بالعنوان أو اسم المؤلف أو الرقم الدولي (ISBN)، وتحقق من النسخ المادية المتاحة على رفوفنا واحجز نسختك للإعارة المجانية.",
-          "Search by title, author, or ISBN, inspect physical copy availability on our shelves, and reserve books for free lending.",
-        )}
+        title={t("title")}
+        lead={t("lead")}
       />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {hasDemo && (
           <div className="mt-5">
-            <DemoBanner
-              message={l(
-                "الكتب الموسومة بـ «بيانات تجريبية» هي أمثلة مبدئية لعرض آلية الفهرس والنسخ والحجز لحين استيراد جرد المكتبة الرسمي.",
-                "Entries labeled 'Demo' are sample records demonstrating multi-copy lending until the library uploads its official inventory.",
-              )}
-            />
+            <DemoBanner message={t("demoNotice")} />
           </div>
         )}
 
         <CatalogFilters categories={categories ?? []} initial={{ q, category, language, rare, rescued, sort }} />
 
         <div className="mt-4 d-flex align-items-center justify-content-between text-sm text-muted-foreground">
-          <span>{l(`عدد النتائج: ${total}`, `Showing ${total} books`)}</span>
+          <span>{t("results", { total })}</span>
         </div>
 
         {books.length === 0 ? (
           <div className="mt-10 rounded-lg border border-border bg-card p-12 text-center">
             <BookOpen className="mx-auto h-8 w-8 text-muted-foreground" />
-            <p className="mt-3 fw-medium">{l("لا توجد كتب مطابقة لبحثك.", "No books matched your filters.")}</p>
+            <p className="mt-3 fw-medium">{t("empty")}</p>
           </div>
         ) : (
           <div className="mt-6 d-grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -111,15 +102,15 @@ export default async function CatalogPage({ params, searchParams }: PageProps<"/
           <div className="mt-10 d-flex align-items-center justify-content-center gap-3">
             {page > 1 && (
               <Button asChild variant="outline" size="sm">
-                <Link href={pageHref(page - 1)}>{l("السابق", "Previous")}</Link>
+                <Link href={pageHref(page - 1)}>{tCommon("previous")}</Link>
               </Button>
             )}
             <span className="text-sm text-muted-foreground">
-              {l(`صفحة ${page} من ${totalPages}`, `Page ${page} of ${totalPages}`)}
+              {tCommon("pageOf", { page, pages: totalPages })}
             </span>
             {page < totalPages && (
               <Button asChild variant="outline" size="sm">
-                <Link href={pageHref(page + 1)}>{l("التالي", "Next")}</Link>
+                <Link href={pageHref(page + 1)}>{tCommon("next")}</Link>
               </Button>
             )}
           </div>
